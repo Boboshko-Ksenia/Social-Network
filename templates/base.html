@@ -3,14 +3,35 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{% static 'css/base.css' %}">
         {% block meta %} {% endblock %}
         <title>{% block title %}{% endblock title %}</title>
         
         {% block links %}{% endblock links %}
     </head>
+
+
     <body>
-        <header>
-            {% block header %}{% endblock %}
+        <header class="main_header">
+            {% block header %}
+            <div class="header_main_div">
+                <div class="logo">
+                    
+                    <span>WORLD IT</span>
+                </div>
+                <nav class="header_links">
+                    <a href="{% url 'home' %}" class="header_links_item">🏰Головна</a>
+                    <a href="{% url 'post' %}" class="header_links_item">🎆 Мої публікації</a>
+                    <a href="{% url 'friends' %}" class="header_links_item">🎭 Друзі <span class="badge">2</span></a>
+                    <a href="#" class="header_links_item">💬 Чати <span class="badge">2</span></a>
+                    <a href="{% url 'user' %}" class="header_links_item active">⚙️ Налаштування</a>
+                </nav>
+                <div class="header_exit">
+                    <a href="#" class="exit_btn">📴 Вихід</a>
+                </div>
+            </div>
+            
+            {% endblock %}
         </header>
 
         <main>
