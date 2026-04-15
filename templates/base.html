@@ -1,45 +1,123 @@
 {% load static %}
-<html lang="en">
+<!DOCTYPE html>
+<html lang="uk">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="{% static 'css/base.css' %}">
         {% block meta %} {% endblock %}
-        <title>{% block title %}{% endblock title %}</title>
-        
+        <title>{% block title %}WORLD IT{% endblock title %}</title>
         {% block links %}{% endblock links %}
     </head>
-
 
     <body>
         <header class="main_header">
             {% block header %}
             <div class="header_main_div">
+                
                 <div class="logo">
-                    
-                    <span>WORLD IT</span>
+                    <span class="logo_icon">
+                        <img src="{% static 'icon/logo_1.png' %}" class="logo_icon_img">
+                        <img src="{% static 'icon/logo.png' %}" class="logo_icon_img_1">
+
+                    </span> 
                 </div>
+
                 <nav class="header_links">
-                    <a href="{% url 'home' %}" class="header_links_item">🏰Головна</a>
-                    <a href="{% url 'post' %}" class="header_links_item">🎆 Мої публікації</a>
-                    <a href="{% url 'friends' %}" class="header_links_item">🎭 Друзі <span class="badge">2</span></a>
-                    <a href="#" class="header_links_item">💬 Чати <span class="badge">2</span></a>
-                    <a href="{% url 'user' %}" class="header_links_item active">⚙️ Налаштування</a>
+
+                    <a href="{% url 'home' %}" class="header_links_item">
+                        <img src="{% static 'icon/home.png' %}" class="header_links_img" >
+                         <span>Головна</span>
+                        
+                    </a>
+
+
+                    <a href="{% url 'post' %}" class="header_links_item">
+                        <img src="{% static 'icon/image.png' %}" class="header_links_img" >
+                        <span>Мої публікації</span>
+                    </a>
+
+
+                    <a href="{% url 'friends' %}" class="header_links_item">
+                        <img src="{% static 'icon/people.png' %}" class="header_links_img" >
+                        <span>Друзі</span> <span class="badge">2</span>
+                    </a>
+
+
+                    <a href="#" class="header_links_item">
+                        <img src="{% static 'icon/chat.png' %}" class="header_links_img" >
+                        <span>Чати</span> <span class="badge">2</span>
+                    </a>
+
+
+                    <a href="{% url 'user' %}" class="header_links_item">
+                        <img src="{% static 'icon/settings.png' %}" class="header_links_img" >
+                        <span>Налаштування</span>
+                    </a>
+
+                    <a href="#" class="header_exit">
+                        <span class="header_exit_icon">
+                            <img src="{% static 'icon/exit.png' %}" class="header_exit_img">
+                        </span> <span>Вихід</span>
+                    </a>
+
                 </nav>
-                <div class="header_exit">
-                    <a href="#" class="exit_btn">📴 Вихід</a>
-                </div>
+
+                
+
             </div>
-            
             {% endblock %}
         </header>
 
-        <main>
-            {% block content %}{% endblock content %}
+        <main class="main_content">
+            <aside class="main_sidebar">
+                
+                    {% block sidebar %}
+                        
+        
+                        <div class="main_profile_card">
+                            <div class="main_profile_header">
+                                <div class="main_profile_avatar">
+                                    <img src="{% static 'img/img.png' %}"  class="avatar_img">
+                                    <span class="online_indicator"></span>
+                                </div>
+                                <h2 class="main_profile_name">Lina Li</h2>
+                                <p class="main_profile_username">@thelili</p>
+                            </div>
+                        
+                            <div class="main_profile_stats">
+                                <div class="main_profile_stat_item">
+                                    <span class="main_profile_stat_value">566</span>
+                                    <span class="main_profile_stat_label">Дописи</span>
+                                </div>
+                                <div class="main_profile_stat_item">
+                                    <span class="main_profile_stat_value">12.1K</span>
+                                    <span class="main_profile_stat_label">Читачі</span>
+                                </div>
+                                <div class="main_profile_stat_item">
+                                    <span class="main_profile_stat_value">222</span>
+                                    <span class="main_profile_stat_label">Друзі</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% block sidebar_add %}
+                        {% endblock sidebar_add %}
+                    
+                    
+                        
+                    {% endblock sidebar %}
+                </div>
+            </aside>
+
+            <section class="content_block">
+                {% block content %}{% endblock content %}
+            </section>
         </main>
+
         <footer>
             {% block footer %}{% endblock %}
         </footer>
+        
         {% block scripts %}{% endblock scripts %}
     </body>
 </html>

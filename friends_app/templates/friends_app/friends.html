@@ -1,7 +1,33 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block links %}
+    <link rel="stylesheet" href="{% static 'friends_app/friends.css' %}">
+{% endblock links %}
 {% block content %}
-    <h1>Friends</h1>
+    
     
 {% endblock %}
+{% block sidebar %}
+    <div class="main_sidebar">
+        <nav class="sidebar_menu">
+            <a href="{% url 'home' %}" class="menu_tab active">
+                Головна
+            </a>
+
+            <a href="#" class="menu_tab">
+                Запити
+            </a>
+
+            <a href="#" class="menu_tab">
+                Рекомендації
+            </a>
+
+            <a href="#" class="menu_tab">
+                Всі друзі
+            </a>
+        </nav>
+    </div>
+
+{% endblock %}
+

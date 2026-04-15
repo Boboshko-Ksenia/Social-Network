@@ -1,0 +1,54 @@
+/* Главный контейнер карточки (Inquiry Container) */
+.profile_card {
+    
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    
+   
+    padding: 1.778vh 1.111vw; /* 1.778vh -> 16px/900 * 100 | 1.111vw -> 16px/1440 * 100 */
+    
+    border: 0.069vw solid #CDCED2; /* 0.069vw -> 1px/1440 * 100 */
+    border-radius: 0.694vw; /* 0.694vw -> 10px/1440 * 100 */
+    background-color: #FFFFFF; 
+    
+   
+    
+}
+
+
+.profile_card_div {
+    display: flex;
+    align-items: center;
+    gap: 0.556vw; /* 0.556vw -> 8px/1440 * 100 */
+}
+
+/* Стили для иконки */
+.card_icon {
+    width: 1.667vw; /* 1.667vw -> 24px/1440 * 100 */
+    
+    
+    height: auto; /* 2.667vh -> 24px/900 * 100 */
+    display: block;
+}
+
+/* Текст "Запити" */
+.card_title {
+    font-size: 1.111vw; /* 1.111vw -> 16px/1440 * 100 */
+    font-weight: 500; 
+    color: #81818D; 
+}
+
+
+.card_link {
+    font-size: 1.111vw; /* 1.111vw -> 16px/1440 * 100 */
+    font-weight: 500;
+    color: #543C52; 
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+
+.card_link:hover {
+    opacity: 0.7; 
+}

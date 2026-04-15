@@ -1,17 +1,18 @@
-/* Загальні налаштування */
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: 'Inter', Arial, sans-serif;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    background-color: #FAF8FF;
 }
 
-
+/* хедер */
 .main_header {
-    background: #fff;
-    padding: 10px 40px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background: #FFFFFF;
+    padding: 2.667vh 5.556vw;   /* 2.667vh -> 24px/900 * 100 | 5.556vw -> 80px/1440 * 100  */
+    border-bottom: 1px solid #E5E5E5;
     z-index: 100;
 }
 
@@ -19,10 +20,244 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    max-width: 88.889vw;        /* 88.889vw -> 1280px/1440 * 100 */
+    margin: 0 auto;
 }
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.556vw;               /* 0.556vw -> 8px/1440 * 100 */
+    font-weight: bold;
+    font-size: 1.25vw;          /* 1.25vw -> 18px/1440 * 100 */
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.069vw;   /* 0.069vw -> 1px/1440 * 100 */
+}
+
 
 .header_links {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 1.528vw;               /* 1.528vw -> 22px/1440 * 100 */
 }
 
+.header_links_item {
+    display: flex;
+    align-items: center;
+    gap: 0.556vw;               /* 0.556vw -> 8px/1440 * 100 */
+    padding: 0.444vh 0.556vw;  /* 0.444vh -> 4px/900 * 100 | 0.556vw -> 8px/1440 * 100 */
+    border-radius: 0.208vw;    /* 0.208vw -> 3px/1440 * 100 */
+    text-decoration: none;
+    color: #111111;
+    font-size: 0.972vw;         /* 0.972vw -> 14px/1440 * 100 */
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    
+}
+
+.header_links_item:hover,
+.header_links_item.active {
+    background-color: #EFEBF3;
+    border-radius: 0.208vw;    /* 0.208vw -> 3px/1440 * 100 */
+}
+
+
+.badge {
+    background-color: #FF3B30;
+    color: white;
+    font-size: 0.694vw;         /* 0.694vw -> 10px/1440 * 100 */
+    font-weight: bold;
+    padding: 0.222vh 0.417vw;  /* 0.222vh -> 2px/900 * 100 | 0.417vw -> 6px/1440 * 100 */
+    border-radius: 0.694vw;    /* 0.694vw -> 10px/1440 * 100 */
+    margin-left: -0.278vw;     /* -0.278vw -> -4px/1440 * 100 */
+}
+
+
+.header_exit {
+    display: flex;
+    align-items: center;
+    gap: 0.556vw;               /* 0.556vw -> 8px/1440 * 100 */
+    padding: 1.111vh 1.111vw;  /* 1.111vh -> 10px/900 * 100 | 1.111vw -> 16px/1440 * 100 */
+    border-radius: 100vw;       
+    border: 1px solid #5A445D;
+    text-decoration: none;
+    color: #5A445D;
+    font-size: 0.972vw;         /* 0.972vw -> 14px/1440 * 100 */
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.header_exit:hover {
+    background-color: #5A445D;
+    color: #FFFFFF;
+}
+
+.header_links_img {
+    width: 1.388vw;    /* 1.3vw -> 20px/1440 * 100 */
+    height: auto;
+    display: block;
+}
+
+.logo_icon_img {
+    width: 1.576vw;    /* 1.576vw -> 22.7px/1440 * 100 */
+    height: auto;
+    
+}
+.logo_icon_img_1 {
+    width: 8.097vw;    /* 8.097vw -> 116.61px/1440 * 100 */
+    height: auto;
+    
+}
+
+.header_exit_img {
+    width: 1.085vw;    /* 1.085vw -> 15.63px/1440 * 100 */
+    height: auto;
+    display: block;
+}
+
+
+.main_content {
+    display: flex;
+    flex: 1;
+    max-width: 100vw;           /* 100vw -> 1440px/1440 * 100 */
+    margin: 0 auto;
+    width: 100%;
+    padding: 3.556vh 5.556vw;  /* 3.556vh -> 32px/900 * 100 | 5.556vw -> 80px/1440 * 100 */
+    gap: 1.667vw;               /* 1.667vw -> 24px/1440 * 100 */
+    box-sizing: border-box;
+    gap: 2.667vh; /* 2.667vh -> 24px/900 * 100 */
+}
+
+
+.main_sidebar {
+    width: 23.125vw;            /* 23.125vw -> 333px/1440 * 100 */
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1.300vh;             /* 1.300vh -> 12px/900 * 100 */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* картка профілю (Profile Card) */
+
+.main_profile_card {
+    background-color: #FFFFFF;
+   
+    border-radius: 0.69vw;            /* 0.69vw -> 10px/900 * 100 */
+    
+    border: 0.07vw solid #CDCED2;  /* 0.07vw -> 1px/900 * 100 */
+    
+    padding: 1.77vh 1.66vw; 
+    display: flex;
+    flex-direction: column;
+    
+}
+
+
+.main_profile_header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 2.66vh;           /* 2.66vh -> 24px/900 * 100 */
+
+}
+
+.main_profile_avatar {
+    position: relative;
+
+    width: 6.66vw;  /* 6.66vw-> 96px/900 * 100 */
+    height: 6.66vw;
+
+    margin-bottom: 1.33vh;   /* 1.33vh -> 12px/900 * 100 */
+}
+
+.avatar_img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+.online_indicator {
+    position: absolute;
+
+    bottom: 0.27vw;   /* 0.27vw -> 4px/900 * 100 */
+    right: 0.27vw;
+
+    width: 1.11vw; /* 1.11vw -> 16px/900 * 100 */
+    height: 1.11vw;
+    background-color: #28C76F; 
+
+    border: 0.13vw solid #FFFFFF;   /* 0.13vw -> 2px/900 * 100 */
+    border-radius: 50%;
+}
+
+.main_profile_name {
+    margin: 0;
+
+    font-size: 1.52vw;  /* 1.52vw -> 22px/900 * 100 */
+    font-weight: 700;
+    color: #070A1C;
+}
+
+.main_profile_username {
+    margin: 0.44vh 0 0 0; 
+
+    font-size: 0.97vw;  /* 0.97vw -> 14px/900 * 100 */
+    color: #81818D;
+}
+
+
+.main_profile_stats {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 0.07vw solid #CDCED2;   /* 0.07vw -> 1px/900 * 100 */
+    padding: 1.77vh 0; /* 1.77vh -> 16px/900 * 100 */
+
+}
+
+.main_profile_stat_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1; 
+}
+
+.main_profile_stat_item:not(:last-child) {
+
+    border-right: 0.07vw solid #CDCED2;   /* 0.07vw -> 1px/900 * 100 */
+}
+
+.main_profile_stat_value {
+
+    font-size: 1.38vw;   /* 1.38vw -> 20px/900 * 100 */
+    font-weight: 700;
+    color: #070A1C;
+}
+
+.main_profile_stat_label {
+
+    font-size: 1.11vw;       /* 1.11vw -> 16px/900 * 100 */
+    font-weight: 500;
+    color: #81818D;
+
+    margin-top: 0.44vh;     /* 0.44vh -> 4px/900 * 100 */
+}

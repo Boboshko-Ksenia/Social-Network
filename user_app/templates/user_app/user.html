@@ -1,6 +1,27 @@
 {% extends 'base.html' %}
 {% load static %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'user_app/user.css' %}">
+{% endblock links %}
 {% block content %}
-    <h1>Users</h1>
+    
     
 {% endblock %}
+{% block sidebar %}
+    <div class="main_sidebar">
+        <nav class="sidebar_menu">
+            <a href="{% url 'home' %}" class="menu_tab active">
+                Особиста інформація
+            </a>
+
+            <a href="#" class="menu_tab">
+                Альбоми
+            </a>
+
+            
+        </nav>
+    </div>
+
+{% endblock %}
+

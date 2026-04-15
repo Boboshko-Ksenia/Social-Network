@@ -1,7 +1,35 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block links %}
+    <link rel="stylesheet" href="{% static 'home_app/home.css' %}">
+{% endblock links %}
+
 {% block content %}
-    <h1>Home</h1>
+    
     
 {% endblock %}
+{% block sidebar_add %}
+    
+    <div class="profile_card">
+
+        <div class="profile_card_div">
+            <img src="{% static 'home_app/icon/people.png' %}"  class="card_icon">
+            <span class="card_title">Запити</span>
+        </div>
+
+        <a href="#" class="card_link">Дивитись всі</a>
+
+    </div>
+    <div class="profile_card">
+
+        <div class="profile_card_div">
+            <img src="{% static 'home_app/icon/chat.png' %}"  class="card_icon">
+            <span class="card_title">Повідомлення</span>
+        </div>
+
+        <a href="#" class="card_link">Дивитись всі</a>
+
+    </div>
+
+{% endblock sidebar_add %}
