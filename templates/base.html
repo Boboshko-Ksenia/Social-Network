@@ -22,91 +22,91 @@
 
                     </span> 
                 </div>
+                {% if request.path != '/user/auth/' and request.path != '/user/register/' %}
+                    <nav class="header_links">
 
-                <nav class="header_links">
+                        {% url 'home' as url_home %}
+                        <a href="{{ url_home }}" class="header_links_item {% if request.path == url_home %}active{% endif %}">
+                            <img src="{% static 'icon/home.png' %}" class="header_links_img" >
+                            <span style="font-family: GT Walsheim Pro;">Головна</span>
+                        </a>
 
-                    <a href="{% url 'home' %}" class="header_links_item">
-                        <img src="{% static 'icon/home.png' %}" class="header_links_img" >
-                         <span>Головна</span>
-                        
-                    </a>
+                        {% url 'post' as url_post %}
+                        <a href="{{ url_post }}" class="header_links_item {% if request.path == url_post %}active{% endif %}">
+                            <img src="{% static 'icon/image.png' %}" class="header_links_img" >
+                            <span style="font-family: GT Walsheim Pro;">Мої публікації</span>
+                        </a>
 
+                        {% url 'friends' as url_friends %}
+                        <a href="{{ url_friends }}" class="header_links_item {% if request.path == url_friends %}active{% endif %}">
+                            <img src="{% static 'icon/people.png' %}" class="header_links_img" >
+                            <span style="font-family: GT Walsheim Pro;">Друзі</span> <span class="badge">2</span>
+                        </a>
 
-                    <a href="{% url 'post' %}" class="header_links_item">
-                        <img src="{% static 'icon/image.png' %}" class="header_links_img" >
-                        <span>Мої публікації</span>
-                    </a>
+                        <a href="#" class="header_links_item">
+                            <img src="{% static 'icon/chat.png' %}" class="header_links_img" >
+                            <span style="font-family: GT Walsheim Pro;">Чати</span> <span class="badge">2</span>
+                        </a>
 
+                        {% url 'user' as url_user %}
+                        <a href="{{ url_user }}" class="header_links_item {% if request.path == url_user %}active{% endif %}">
+                            <img src="{% static 'icon/settings.png' %}" class="header_links_img" >
+                            <span>Налаштування</span>
+                        </a>
 
-                    <a href="{% url 'friends' %}" class="header_links_item">
-                        <img src="{% static 'icon/people.png' %}" class="header_links_img" >
-                        <span>Друзі</span> <span class="badge">2</span>
-                    </a>
+                        <a href="#" class="header_exit">
+                            <span class="header_exit_icon">
+                                <img src="{% static 'icon/exit.png' %}" class="header_exit_img">
+                            </span> <span>Вихід</span>
+                        </a>
 
-
-                    <a href="#" class="header_links_item">
-                        <img src="{% static 'icon/chat.png' %}" class="header_links_img" >
-                        <span>Чати</span> <span class="badge">2</span>
-                    </a>
-
-
-                    <a href="{% url 'user' %}" class="header_links_item">
-                        <img src="{% static 'icon/settings.png' %}" class="header_links_img" >
-                        <span>Налаштування</span>
-                    </a>
-
-                    <a href="#" class="header_exit">
-                        <span class="header_exit_icon">
-                            <img src="{% static 'icon/exit.png' %}" class="header_exit_img">
-                        </span> <span>Вихід</span>
-                    </a>
-
-                </nav>
-
+                    </nav>
+                {% endif %}
                 
 
             </div>
             {% endblock %}
         </header>
-
+        
         <main class="main_content">
             <aside class="main_sidebar">
-                
-                    {% block sidebar %}
-                        
-        
-                        <div class="main_profile_card">
-                            <div class="main_profile_header">
-                                <div class="main_profile_avatar">
-                                    <img src="{% static 'img/img.png' %}"  class="avatar_img">
-                                    <span class="online_indicator"></span>
+                    {% if request.path != '/user/auth/' and request.path != '/user/register/' %}
+                        {% block sidebar %}
+                            
+            
+                            <div class="main_profile_card">
+                                <div class="main_profile_header">
+                                    <div class="main_profile_avatar">
+                                        <img src="{% static 'img/img.png' %}"  class="avatar_img">
+                                        <span class="online_indicator"></span>
+                                    </div>
+                                    <h2 class="main_profile_name">Lina Li</h2>
+                                    <p class="main_profile_username">@thelili</p>
                                 </div>
-                                <h2 class="main_profile_name">Lina Li</h2>
-                                <p class="main_profile_username">@thelili</p>
+                            
+                                <div class="main_profile_stats">
+                                    <div class="main_profile_stat_item">
+                                        <span class="main_profile_stat_value">566</span>
+                                        <span class="main_profile_stat_label">Дописи</span>
+                                    </div>
+                                    <div class="main_profile_stat_item">
+                                        <span class="main_profile_stat_value">12.1K</span>
+                                        <span class="main_profile_stat_label">Читачі</span>
+                                    </div>
+                                    <div class="main_profile_stat_item">
+                                        <span class="main_profile_stat_value">222</span>
+                                        <span class="main_profile_stat_label">Друзі</span>
+                                    </div>
+                                </div>
                             </div>
+                            
+                            {% block sidebar_add %}
+                            {% endblock sidebar_add %}
                         
-                            <div class="main_profile_stats">
-                                <div class="main_profile_stat_item">
-                                    <span class="main_profile_stat_value">566</span>
-                                    <span class="main_profile_stat_label">Дописи</span>
-                                </div>
-                                <div class="main_profile_stat_item">
-                                    <span class="main_profile_stat_value">12.1K</span>
-                                    <span class="main_profile_stat_label">Читачі</span>
-                                </div>
-                                <div class="main_profile_stat_item">
-                                    <span class="main_profile_stat_value">222</span>
-                                    <span class="main_profile_stat_label">Друзі</span>
-                                </div>
-                            </div>
-                        </div>
-                        {% block sidebar_add %}
-                        {% endblock sidebar_add %}
-                    
-                    
                         
-                    {% endblock sidebar %}
-                </div>
+                            
+                        {% endblock sidebar %}
+                    {% endif %}
             </aside>
 
             <section class="content_block">

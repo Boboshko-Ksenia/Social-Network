@@ -1,0 +1,12 @@
+<div class="section-login" id="form-login-block" style="display: none;">
+    <nav>
+        <p class="tab" data-target="register">Реєстрація</p>
+        <p class="tab active" data-target="login">Авторизація</p>
+    </nav>
+    <p>Раді тебе знову бачити!</p>
+    <form action="{% url 'login' %}" method="post"> 
+        {% csrf_token %}
+        {{ form_login.as_p }} 
+        <button type="submit">Увійти</button>
+    </form>
+</div>

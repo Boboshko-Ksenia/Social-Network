@@ -1,54 +1,101 @@
-/* Главный контейнер карточки (Inquiry Container) */
+
 .profile_card {
-    
+    display: flex;
+    flex-direction: column; 
+    padding: 1rem; 
+    border: 0.0625rem solid #CDCED2; 
+    border-radius: 0.625rem; 
+    background-color: #FFFFFF; 
+}
+
+
+.profile_card_header {
     display: flex;
     justify-content: space-between; 
     align-items: center; 
-    
-   
-    padding: 1.778vh 1.111vw; /* 1.778vh -> 16px/900 * 100 | 1.111vw -> 16px/1440 * 100 */
-    
-    border: 0.069vw solid #CDCED2; /* 0.069vw -> 1px/1440 * 100 */
-    border-radius: 0.694vw; /* 0.694vw -> 10px/1440 * 100 */
-    background-color: #FFFFFF; 
-    
-   
-    
+    margin-bottom: 1rem; 
 }
 
 
-.profile_card_div {
+.profile_card_title_wrap {
     display: flex;
     align-items: center;
-    gap: 0.556vw; /* 0.556vw -> 8px/1440 * 100 */
+    gap: 0.5rem; 
 }
 
-/* Стили для иконки */
 .card_icon {
-    width: 1.667vw; /* 1.667vw -> 24px/1440 * 100 */
-    
-    
-    height: auto; /* 2.667vh -> 24px/900 * 100 */
+    width: 1.5rem; 
+    height: auto;
     display: block;
 }
 
-/* Текст "Запити" */
 .card_title {
-    font-size: 1.111vw; /* 1.111vw -> 16px/1440 * 100 */
+    font-size: 1rem; 
     font-weight: 500; 
     color: #81818D; 
 }
 
-
 .card_link {
-    font-size: 1.111vw; /* 1.111vw -> 16px/1440 * 100 */
+    font-size: 0.875rem; /* 14px */
     font-weight: 500;
     color: #543C52; 
     text-decoration: none;
     transition: opacity 0.2s ease;
 }
 
-
 .card_link:hover {
     opacity: 0.7; 
+}
+
+
+
+.profile_card_list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; 
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; 
+}
+
+.avatar {
+    width: 2.5rem; /* 40px */
+    height: 2.5rem; /* 40px */
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0; 
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; 
+    flex: 1; 
+}
+
+.user-name {
+    margin: 0;
+    font-size: 0.9375rem; /* 15px */
+    font-weight: 700;
+    color: #070A1C;
+}
+
+.user-status, 
+.user-text {
+    margin: 0;
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 500;
+    color: #81818D;
+}
+
+/* Час повідомлення (справа) */
+.message-time {
+    font-size: 0.6875rem; /* 11px */
+    color: #81818D;
+    font-weight: 500;
+    align-self: flex-start; /* Притискаємо час до верхнього краю */
+    margin-top: 0.25rem;
 }

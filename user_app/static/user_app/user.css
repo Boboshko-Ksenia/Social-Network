@@ -1,3 +1,11 @@
+.header_main_div {
+    justify-content: center;
+}
+
+
+
+
+
 
 .sidebar_menu {
     display: flex;
@@ -39,3 +47,5 @@
     background-color: #543C52; 
     border-radius: 0.139vw; 
 }
+
+

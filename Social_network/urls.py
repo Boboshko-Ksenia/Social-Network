@@ -22,5 +22,6 @@ urlpatterns = [
     path('friends/', include('friends_app.urls')),
     path('', include('home_app.urls')),
     path('posts/', include('post_app.urls')),
-    path('users/', include('user_app.urls')),
+    
+    path(route= 'user/', view= include('user_app.urls')),
 ]

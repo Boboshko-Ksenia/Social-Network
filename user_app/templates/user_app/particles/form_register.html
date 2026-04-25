@@ -1,0 +1,12 @@
+<div class="section-register" id="form-register-block">
+    <nav>
+        <p class="tab active" data-target="register">Реєстрація</p>
+        <p class="tab" data-target="login">Авторизація</p>
+    </nav>
+    <p>Приєднуйся до World IT</p>
+    <form action="{% url 'register' %}" method="post">
+        {% csrf_token %}
+        {{ form_register.as_p }}
+        <button type="submit">Створити акаунт</button>
+    </form>
+</div>

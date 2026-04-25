@@ -12,24 +12,78 @@
 {% block sidebar_add %}
     
     <div class="profile_card">
-
-        <div class="profile_card_div">
-            <img src="{% static 'home_app/icon/people.png' %}"  class="card_icon">
-            <span class="card_title">Запити</span>
+        <div class="profile_card_header">
+            <div class="profile_card_title_wrap">
+                <img src="{% static 'home_app/icon/people.png' %}" class="card_icon" alt="icon">
+                <span class="card_title">Запити</span>
+            </div>
+            <a href="#" class="card_link">Дивитись всі</a>
         </div>
+        
+        <div class="profile_card_list">
+            <div class="user-item">
+                <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
+                <div class="user-info">
+                    <p class="user-name">Yehor Aung</p>
+                    <p class="user-status">4.3к підписників</p>
+                </div>
+            </div>
 
-        <a href="#" class="card_link">Дивитись всі</a>
+            <div class="user-item">
+                <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
+                <div class="user-info">
+                    <p class="user-name">Ann Ann</p>
+                    <p class="user-status">1.6к підписників</p>
+                </div>
+            </div>
 
+            <div class="user-item">
+                <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
+                <div class="user-info">
+                    <p class="user-name">Yeugen Jenua</p>
+                    <p class="user-status">10.3к підписників</p>
+                </div>
+            </div>
+        </div>
     </div>
+
     <div class="profile_card">
-
-        <div class="profile_card_div">
-            <img src="{% static 'home_app/icon/chat.png' %}"  class="card_icon">
-            <span class="card_title">Повідомлення</span>
+        <div class="profile_card_header">
+            <div class="profile_card_title_wrap">
+                <img src="{% static 'home_app/icon/chat.png' %}" class="card_icon" alt="icon">
+                <span class="card_title">Повідомлення</span>
+            </div>
+            <a href="#" class="card_link">Дивитись всі</a>
         </div>
 
-        <a href="#" class="card_link">Дивитись всі</a>
+        <div class="profile_card_list">
+            <div class="user-item">
+                <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
+                <div class="user-info">
+                    <p class="user-name">Mona Lisa</p>
+                    <p class="user-text">Привіт! Як справи?</p>
+                </div>
+                <span class="message-time">09:41</span>
+            </div>
 
+            <div class="user-item">
+                <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
+                <div class="user-info">
+                    <p class="user-name">Ann Ti</p>
+                    <p class="user-text">Привіт!</p>
+                </div>
+                <span class="message-time">25.04.2025</span>
+            </div>
+            
+            <div class="user-item">
+                <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
+                <div class="user-info">
+                    <p class="user-name">Ness Ty</p>
+                    <p class="user-text">Привіт!</p>
+                </div>
+                <span class="message-time">25.04.2025</span>
+            </div>
+        </div>
     </div>
-
+    
 {% endblock sidebar_add %}

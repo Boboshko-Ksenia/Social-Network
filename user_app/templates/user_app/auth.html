@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block meta %}{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'user_app/auth.css' %}">
+{% endblock %}
+
+{% block title %}WORLD IT{% endblock title %}
+
+{% block content %}
+    <div class="auth-main-layout">
+        
+        <div class="auth-form-wrapper">
+            {% if request.session.email_send %}
+                {% if show_confirm or request.session.email_send %}
+                    {% include 'user_app/particles/form_confirm_email.html' %}
+                {% else %}
+                    {% include 'user_app/particles/form_register.html' %}
+                    {% include 'user_app/particles/form_login.html' %}
+                {% endif %}
+
+            
+            {% else %}
+                
+                {% if show_confirm or request.session.email_send %}
+                    {% include 'user_app/particles/form_confirm_email.html' %}
+                {% else %}
+                    {% include 'user_app/particles/form_register.html' %}
+                    {% include 'user_app/particles/form_login.html' %}
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div class="auth-image-wrapper">
+            <img src="{% static 'user_app/icon/Container.png' %}" alt="World IT Devices" class="auth-devices-img">
+        </div>
+
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'user_app/js/auth.js' %}"></script>
+{% endblock %}
