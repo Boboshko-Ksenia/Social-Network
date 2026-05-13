@@ -1,20 +1,34 @@
-<div class="section-confirm">
-    <p>Підтвердження пошти</p>
-    <p>Ми надіслали 6-значний код на вашу пошту (<b>{{ email }}</b>). Введіть його нижче, щоб підтвердити акаунт.</p>
+<div class="section-confirm auth-section" style="display: none;">
+    <p class="auth-title">Підтвердження пошти</p>
+    <p class="confirm-desc">Ми надіслали 6-значний код на вашу пошту (<b>{{ email }}</b>). Введіть його нижче, щоб підтвердити акаунт.</p>
     
-    <form action="{% url 'confirm_email' %}" method="post">
-        {% csrf_token %}
+    <form action="{% url 'confirm_email' %}" method="post" class="form-confirm" id="confirm-form">
+       
         
         {% if error %}
-            <p style="color: #FF3B30; font-size: 0.875rem; text-align: center; margin-bottom: 1rem;">{{ error }}</p>
+            <p class="error-msg">{{ error }}</p>
         {% endif %}
-
-        {{ form_confirm_email.as_p }}
         
-        <button type="submit">Підтвердити</button>
+        <div class="otp-wrapper">
+            {{ form_confirm_email.as_p }}
+            <div class="otp-display" id="otp-display">
+                <span class="otp-box"></span>
+                <span class="otp-box"></span>
+                <span class="otp-box"></span>
+                <span class="otp-box"></span>
+                <span class="otp-box"></span>
+                <span class="otp-box"></span>
+            </div>
+            
+        </div>
+        
+        
+        
+        <button type="submit" class="btn-confirm" style="margin-top: 1.5rem;">Підтвердити</button>
+        <div id="confirm-errors" class="error-container"></div>
     </form>
 
-    <a href="{% url 'auth' %}?reset=1" style="text-decoration: none;">
-       <p id="back">Назад</p>
+    <a href="{% url 'auth' %}?reset=1" class="back-link">
+       <p id="back" class="btn-back">Назад</p>
     </a>
 </div>

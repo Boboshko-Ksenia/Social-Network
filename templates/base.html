@@ -5,6 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="{% static 'css/base.css' %}">
+        <meta name="csrf-token" content="{{ csrf_token }}">
         {% block meta %} {% endblock %}
         <title>{% block title %}WORLD IT{% endblock title %}</title>
         {% block links %}{% endblock links %}
@@ -40,12 +41,12 @@
                         {% url 'friends' as url_friends %}
                         <a href="{{ url_friends }}" class="header_links_item {% if request.path == url_friends %}active{% endif %}">
                             <img src="{% static 'icon/people.png' %}" class="header_links_img" >
-                            <span style="font-family: GT Walsheim Pro;">Друзі</span> <span class="badge">2</span>
+                            <span style="font-family: GT Walsheim Pro;">Друзі</span> 
                         </a>
 
                         <a href="#" class="header_links_item">
                             <img src="{% static 'icon/chat.png' %}" class="header_links_img" >
-                            <span style="font-family: GT Walsheim Pro;">Чати</span> <span class="badge">2</span>
+                            <span style="font-family: GT Walsheim Pro;">Чати</span> 
                         </a>
 
                         {% url 'user' as url_user %}
@@ -54,7 +55,12 @@
                             <span>Налаштування</span>
                         </a>
 
-                        <a href="#" class="header_exit">
+                        <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: none;">
+                            {% csrf_token %}
+                        </form>
+                        <a href="#" class="header_exit" 
+                        onclick="event.preventDefault() 
+                        document.getElementById('logout-form').submit()">
                             <span class="header_exit_icon">
                                 <img src="{% static 'icon/exit.png' %}" class="header_exit_img">
                             </span> <span>Вихід</span>
@@ -108,9 +114,18 @@
                         {% endblock sidebar %}
                     {% endif %}
             </aside>
-
-            <section class="content_block">
-                {% block content %}{% endblock content %}
+                {% if request.path == '/' or request.path == '/post/' %}
+                    <section class="content_block">
+                    <div class="create-post-container">
+                            <textarea class="post-input-field" placeholder="Текст публікації"></textarea>
+                            <div class="post-actions-row">
+                                <button class="post-submit-btn" id="open-modal-btn">Перейти до оформлення</button>
+                            </div>
+                    </div>
+                {% endif %}
+                {% block content %}
+                   
+                {% endblock content %}
             </section>
         </main>
 
@@ -119,5 +134,13 @@
         </footer>
         
         {% block scripts %}{% endblock scripts %}
+
+        {% if request.path == '/' or request.path == '/post/' %}
+            <link rel="stylesheet" href="{% static 'post_app/post.css' %}">
+            {% include 'post_app/particles/post_create_form.html' %}
+            {% include 'post_app/particles/show_post.html' %}
+            <script type="module" src="{% static 'post_app/js/post.js' %}"></script>
+
+        {% endif %}
     </body>
 </html>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block meta %}
+    {# CSRF-токен потрібен JavaScript-файлу для fetch POST-запиту. #}
+    <meta name="csrf-token" content="{{ csrf_token }}">
+{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'post_app/post.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/post_list.css' %}">
+{% endblock %}
+
+{% block title %}Створення публікації{% endblock %}
+
+{% block content %}
+    {% include 'post_app/particles/post_create_form.html' %}
+    <p style="margin-left: 20px;"></p>
+    
+    <div class="post-list">
+        {% include 'post_app/particles/show_post.html' %}
+        <div id="postLoaderLine" style="width: 100%; height: 1px;"></div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="{% static 'post_app/js/post_create.js' %}"></script>
+    <script type="module" src="{% static 'post_app/js/post.js' %}"></script>
+{% endblock %}

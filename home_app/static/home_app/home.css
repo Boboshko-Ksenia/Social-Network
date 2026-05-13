@@ -99,3 +99,84 @@
     align-self: flex-start; /* Притискаємо час до верхнього краю */
     margin-top: 0.25rem;
 }
+
+
+
+
+/* Повний фон модального вікна при 1 регистр */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); 
+  z-index: 1000; 
+  display: none; 
+  align-items: center;
+  justify-content: center;
+}
+
+
+.modal-card {
+  background-color: #fff;
+  border-radius: 20px; 
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.suggestion-text {
+  font-size: 12px;
+  color: #888;
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+
+.continue-button {
+  background-color: #553457;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.continue-button:hover {
+  background-color: #442a46; 
+}

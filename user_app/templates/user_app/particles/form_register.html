@@ -1,12 +1,13 @@
-<div class="section-register" id="form-register-block">
-    <nav>
+<div class="section-register auth-section" id="form-register-block" style="display: none;">
+    <nav class="auth-nav">
         <p class="tab active" data-target="register">Реєстрація</p>
-        <p class="tab" data-target="login">Авторизація</p>
+        <p class="tab" data-target="login" id="login">Авторизація</p>
     </nav>
-    <p>Приєднуйся до World IT</p>
-    <form action="{% url 'register' %}" method="post">
-        {% csrf_token %}
+    <p class="auth-title">Приєднуйся до World IT</p>
+    <form action="{% url 'register' %}" method="post" class="form-register" id="register-form">
+        
         {{ form_register.as_p }}
-        <button type="submit">Створити акаунт</button>
+        <button type="submit" class="btn-register">Створити акаунт</button>
     </form>
+    <div id="register-errors" class="error-container"></div>
 </div>

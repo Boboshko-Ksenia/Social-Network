@@ -1,0 +1,522 @@
+/* =========================================
+   OVERLAY ТА ЛОГІКА МОДАЛКИ
+   ========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+.overlay--open { display: block; }
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+}
+.modal--open { display: block; }
+
+
+.create-post-modal {
+    background: #FFFFFF;
+    border-radius: 1.25rem;
+    width: 100%;
+    max-width: 42rem;
+    padding: 2rem 2.5rem;
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    font-family: 'GT Walsheim Pro', sans-serif;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-title {
+    font-size: 1.75rem;           /* Трохи менший розмір, як на скріні */
+    font-weight: 600;
+    color: #070A1C;
+    margin: 0;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #070A1C;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.close-modal-btn:hover {
+    opacity: 0.6;
+}
+
+.post-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;                    
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: auto;
+    max-height: 200px;
+}
+
+.input-label {
+    font-size: 0.875rem;          /* 14px */
+    font-weight: 500;
+    color: #070A1C;
+}
+
+/* Інпути */
+.post-form-body input[type="text"],
+.post-form-body input[type="url"],
+.post-form-body textarea {
+    width: 100%;
+    border: 1px solid #CDCED2;
+    border-radius: 0.5rem;       /* 8px, як на фігмі */
+    padding: 0.75rem 1rem;       
+    font-family: 'GT Walsheim Pro', sans-serif;
+    font-size: 0.875rem;
+    color: #070A1C;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.post-form-body input[type="text"]::placeholder,
+.post-form-body input[type="url"]::placeholder,
+.post-form-body textarea::placeholder {
+    color: #A0A0AB;
+}
+
+.post-form-body input[type="text"]:focus,
+.post-form-body input[type="url"]:focus,
+.post-form-body textarea:focus {
+    border-color: #453052;
+}
+
+/* Текстове поле з кастомним скролом (як фіолетова лінія на фігмі) */
+.post-form-body textarea {
+    height: 7.5rem;             
+    resize: none;                
+}
+
+.post-form-body textarea::-webkit-scrollbar {
+    width: 6px;
+}
+.post-form-body textarea::-webkit-scrollbar-thumb {
+    background-color: #453052; 
+    border-radius: 10px;
+}
+
+/* =========================================
+   КРАСИВІ ТЕГИ В РЯДОК
+   ========================================= */
+.tags-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+
+
+/* Цей селектор змушує будь-які обгортки Django (ul, li, div) ставати в лінію */
+.tags-list > * {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    width: 100% !important;
+}
+
+.tags-list label {
+    display: inline-flex;
+    align-items: center;
+    background-color: #F4F0F7; /* Світло-фіолетовий з фігми */
+    color: #6C5D77; /* Трохи світліший текст неактивного тегу */
+    padding: 0.375rem 0.75rem;
+    border-radius: 100rem;        
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.tags-list input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+.tags-list label:has(input[type="checkbox"]:checked) {
+    background-color: #453052;
+    color: #FFFFFF;
+}
+
+.tags-list label::before {
+    content: '#';
+    margin-right: 1px;
+}
+
+/* Кнопка "плюс" для тегів і посилань */
+.add-link-btn {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+
+/* Сховати інпут для тегу за замовчуванням (якщо він вам потрібен лише по кліку) */
+#new-tag-input {
+    width: 120px;
+}
+
+.tag-add-row, .link-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+
+/* =========================================
+   КНОПКИ ТА ПІДВАЛ 
+   ========================================= */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* Іконки завантаження фото та емодзі (круглі) */
+.image-upload-wrapper,
+.icon-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.image-upload-wrapper input[type="file"] {
+    display: none;                
+}
+
+
+/* Кнопка Submit */
+.submit-post-btn {
+    background-color: #453052;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 100rem;
+    padding: 0 1.25rem;
+    height: 2.5rem;                
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: 'GT Walsheim Pro', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.submit-post-btn:hover {
+    background-color: #3b2946;
+}
+
+/* =========================================
+   СІТКА ДЛЯ ПРЕВ'Ю ЗОБРАЖЕНЬ
+   ========================================= */
+.image-preview-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem; /* Відстань між фото */
+    margin-top: 0.5rem;
+}
+
+.image-preview-item {
+    position: relative;
+    width: 130px;      /* Пропорції як на скріні */
+    height: 180px;     
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.image-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+.image-remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.image-remove-btn:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Сам блок модального вікна */
+.modal-container_tag1 {
+  display: none;
+  background: #ffffff;
+  border-radius: 1rem;               /* 16px */
+  width: 100%;
+  max-width: 26.25rem;               /* 420px */
+  padding: 2rem 1.5rem 1.5rem 1.5rem; /* 32px 24px 24px 24px */
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15); /* 0 8px 32px */
+  position: relative;
+  box-sizing: border-box;
+  z-index: 200;
+}
+
+/* Відкриваємо модалку як Flex-контейнер (щоб всередині все було чітко) */
+.modal--open_tg { 
+  display: flex; 
+  flex-direction: column; 
+}
+
+/* Хрестик закриття */
+.close-btn {
+  position: absolute;
+  top: 1rem;                         /* 16px */
+  right: 1rem;                       /* 16px */
+  background: none;
+  border: none;
+  font-size: 1.5rem;                 /* 24px */
+  color: #333;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;           /* 4px 8px */
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* Заголовок (вже має центрування, залишаємо) */
+.modal-title {
+  margin: 0 0 1.5rem 0;              
+  font-size: 1.5rem;                 
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: center; /* Центрування тексту */
+}
+/* Гарантуємо, що обгортка займає всю ширину */
+.input-group_tag {
+  width: 100% !important;
+  display: block !important;
+  margin-bottom: 2rem;
+}
+
+.input-group_tag label {
+  display: block;
+  font-size: 0.875rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Залізобетонний стиль для самого інпуту */
+.tag-input-full {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  border: 1px solid #cccccc;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+  font-family: inherit;
+}
+
+.tag-input-full:focus {
+  border-color: #533e54 !important;
+}
+/* Блок з кнопками */
+.modal-actions {
+  display: flex;
+  justify-content: center; 
+  gap: 0.75rem;                      /* 12px */
+}
+
+/* Загальні стилі для кнопок */
+.btn {
+  display: flex;                     /* Flex для ідеального центрування тексту всередині кнопки */
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;          /* 10px 24px */
+  border-radius: 1.5rem;             /* 24px (овальна форма) */
+  font-size: 0.875rem;               /* 14px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;              /* Щоб шрифти не злітали */
+}
+
+/* Кнопка "Скасувати" */
+.btn-cancel {
+  background: transparent;
+  border: 1px solid #8e8e8e;
+  color: #333;
+}
+
+.btn-cancel:hover {
+  background: #f5f5f5;
+}
+
+/* Кнопка "Зберегти" */
+.btn-save {
+  background: #533e54; /* Темно-фіолетовий відтінок */
+  border: 1px solid #533e54;
+  color: #ffffff;
+}
+
+.btn-save:hover {
+  background: #3e2d3e;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Курсор-лупа для картинок у пості */
+.clickable-image {
+    cursor: zoom-in;
+    transition: opacity 0.2s;
+}
+
+.clickable-image:hover {
+    opacity: 0.9;
+}
+
+/* Фон модального вікна */
+.lightbox-modal {
+    display: none; /* Приховано за замовчуванням */
+    position: fixed;
+    z-index: 1000; /* Поверх усього сайту */
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.85); /* Чорний з прозорістю */
+    backdrop-filter: blur(5px); /* Розмиття фону за картинкою */
+}
+
+/* Сама картинка у модальному вікні */
+.lightbox-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh; /* 85% від висоти екрану */
+    border-radius: 8px;
+    object-fit: contain; /* Зберігає пропорції */
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+/* Кнопка закриття (хрестик) */
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}

@@ -1,21 +1,21 @@
-from django import forms
-from django.contrib.auth import get_user_model, authenticate
+from django import forms 
+from django.contrib.auth import get_user_model, authenticate 
 from django.contrib.auth.forms import AuthenticationForm
-
-
 User = get_user_model()
 
 class EmailUserCreationForm(forms.ModelForm):
     password1 = forms.CharField(
         label='Пароль',
         widget= forms.PasswordInput(attrs={
-            'placeholder': 'Введи пароль'
+            'placeholder': 'Введи пароль',
+            'class': 'input-register'
         })
     )
     password2 = forms.CharField(
         label='Підтверди пароль',
         widget= forms.PasswordInput(attrs={
-            'placeholder': 'Повтори пароль'
+            'placeholder': 'Повтори пароль',
+            'class': 'input-register'
         })
     )
     
@@ -24,7 +24,8 @@ class EmailUserCreationForm(forms.ModelForm):
         fields = ('email',)
         widgets = {
             'email': forms.EmailInput(attrs={
-                'placeholder': 'you@example.com'
+                'placeholder': 'you@example.com',
+                'class': 'input-register'
             })
         }
         
@@ -34,10 +35,6 @@ class EmailUserCreationForm(forms.ModelForm):
             raise forms.ValidationError('Користувач з таким email вже існує')
         return email
         
-    def clean(self):
-        return super().clean()
-    
-    
     def clean(self):
         cleaned_data = super().clean()
         password1 = cleaned_data.get('password1')
@@ -60,13 +57,15 @@ class EmailUserLoginForm(forms.Form):
     email = forms.EmailField(
         label='Email',
         widget=forms.EmailInput(attrs={
-            'placeholder': 'you@example.com'
+            'placeholder': 'you@example.com',
+            'class': 'input-login'
         })
     )
     password = forms.CharField(
         label='Пароль',
         widget=forms.PasswordInput(attrs={
-            'placeholder': 'Введи пароль'
+            'placeholder': 'Введи пароль',
+            'class': 'input-login'
         })
     )
 
@@ -81,7 +80,10 @@ class EmailUserLoginForm(forms.Form):
                 raise forms.ValidationError('Невірний email або пароль')
         return cleaned_data
     
-    
+
+
+
+
 class ConfirmEmailForm(forms.Form):
     code = forms.CharField(
         label='Код підтвердження',
@@ -89,8 +91,7 @@ class ConfirmEmailForm(forms.Form):
         min_length=6,
         widget=forms.TextInput(attrs={
             'placeholder': 'Введіть 6 цифр',
-            
-            
+            'class': 'input-confirm' 
         }),
         error_messages={
             'min_length': 'Код має складатися рівно з 6 цифр.',
@@ -104,3 +105,49 @@ class ConfirmEmailForm(forms.Form):
         if not code.isdigit():
             raise forms.ValidationError('Код повинен містити тільки цифри.')
         return code
+    
+
+
+
+#class EmailAuthenticatedForm(AuthenticationForm):
+#    username = forms.EmailField(
+#        label= 'Електронна пошта',
+#        widget= forms.EmailInput(attrs= {
+#            'placeholder': 'you@example.com',
+#            "autofocus": True,
+#            "autocomplete": "email",
+#            'class': 'input-field'
+#        })
+#    )
+#    password = forms.CharField(
+#        label= 'Пароль',
+#        widget= forms.PasswordInput(attrs= {
+#            'placeholder': 'Введи пароль',
+#            "autocomplete": "current-password",
+#            'class': 'input-field'
+#        })
+#    )
+#    error_messages = {
+#        'invalid_login': 'Невірний логін або пароль',
+#        'inactive': 'Цей акаунт неактивний'
+#    }
+#    # 
+#    def clean(self):
+#        email = self.cleaned_data.get('username')
+#        password = self.cleaned_data.get('password')
+#        if email and password:
+#            self.user_cache = authenticate(
+#                request= self.request,
+#                username= email,
+#                password= password
+#            )
+#            if self.user_cache is None:
+#                raise forms.ValidationError(
+#                    self.error_messages['invalid_login'],
+#                    code= 'invalid_login'
+#                )
+#            else:
+#                self.confirm_login_allowed(self.user_cache)
+#                
+#        return self.cleaned_data
+#    

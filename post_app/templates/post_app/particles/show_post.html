@@ -1,0 +1,75 @@
+{% load static %} 
+{% for post in posts %}
+    <div class="post-card">
+        <!-- Шапка: Аватар, Ім'я, Меню -->
+        <div class="post-header">
+            <div class="user-info">
+                <!-- Якщо у тебе ще немає моделі аватара, тут стоїть заглушка. 
+                     Пізніше заміниш на {{ post.author.profile.avatar.url }} -->
+                <div class="avatar-placeholder">{{ post.author.username|make_list|first|upper }}</div>
+                <div class="user-details">
+                    <span class="author-name">{{ post.author.username }}</span>
+                    <span class="post-time">{{ post.created_at|timesince }} тому</span>
+                </div>
+            </div>
+            <div class="post-options">
+                <span class="dots">⋮</span>
+            </div>
+        </div>
+
+        <!-- Тіло публікації: Заголовок, текст, теги -->
+        <div class="post-body">
+            <h3 class="post-title">{{ post.title }}</h3>
+            {% if post.topic %}<p class="post-topic">{{ post.topic }}</p>{% endif %}
+            
+            <div class="post-text">{{ post.content|linebreaks }}</div>
+
+            <!-- {% if post.tags.all %}
+                <div class="post-tags">
+                    {% for tag in post.tags.all %}
+                        <span class="tag">#{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            -->
+            {% if post.links.all %}
+                <div class="post-links">
+                    {% for link in post.links.all %}
+                        <a href="{{ link.url }}" target="_blank">{{ link.url }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Галерея зображень (CSS Grid) -->
+        {% if post.images.all %}
+            <div class="post-images">
+                {% for img in post.images.all %}
+                    <img src="{{ img.compressed_image.url }}" alt="Зображення публікації" class="clickable-image">
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Підвал: Лайки, перегляди (поки що статика для вигляду) -->
+        <div class="post-footer">
+            <div class="interaction-btn like-btn {% if post.id in liked_ids %}liked{% endif %}"
+                 data-post-id="{{ post.id }}"
+                 data-url="{% url 'post_like' post.id %}">
+                <img src="{% static 'post_app/img/icons/like.png' %}" alt="Завантажити зображення" width="auto" height="auto">
+                <span class="like-count">{{ post.likes.count }} Вподобань</span>
+            </div>
+            <div class="interaction-btn">
+                <img src="{% static 'post_app/img/icons/view.png' %}" alt="Завантажити зображення" width="auto" height="auto">
+                <span>890 Переглядів</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <div class="empty-state"></div>
+    {% endfor %}
+
+
+<div id="image-lightbox" class="lightbox-modal">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+</div>

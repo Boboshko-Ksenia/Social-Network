@@ -76,6 +76,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.request',
+                'Social_network.context_processors.post_form',
             ],
         },
     },
@@ -148,3 +149,18 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+import mimetypes
+mimetypes.add_type('application/javascript', '.js', True)
+
+
+
+LOGIN_URL = '/user/auth/'  # або '/user/login/', залежно від того, який у тебе URL
+
+# Куди перекидати ПІСЛЯ натискання кнопки "Вихід"
+LOGOUT_REDIRECT_URL = '/user/auth/'
+
+
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

@@ -1,12 +1,13 @@
-<div class="section-login" id="form-login-block" style="display: none;">
-    <nav>
-        <p class="tab" data-target="register">Реєстрація</p>
-        <p class="tab active" data-target="login">Авторизація</p>
+<div class="section-login auth-section" id="form-login-block" style="display: none;">
+    <nav class="auth-nav">
+        <p class="tab" data-target="register" id="register">Реєстрація</p>
+        <p class="tab active" data-target="login" >Авторизація</p>
     </nav>
-    <p>Раді тебе знову бачити!</p>
-    <form action="{% url 'login' %}" method="post"> 
-        {% csrf_token %}
+    <p class="auth-title">Раді тебе знову бачити!</p>
+    <form action="{% url 'login' %}" method="post" class="form-login" id="login-form"> 
+        
         {{ form_login.as_p }} 
-        <button type="submit">Увійти</button>
+        <button type="submit" class="btn-login">Увійти</button>
     </form>
+    <div id="login-errors" class="error-container"></div>
 </div>

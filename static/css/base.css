@@ -1,5 +1,4 @@
-
-
+/* --- перенс в боди.цсс--- */
 @font-face {
     font-family: 'GT Walsheim Pro';
     src: url('../fonts/GTWalsheimPro-Regular.woff2') format('woff2'),
@@ -41,12 +40,22 @@ body {
     min-width: 1440px;          /* 90rem -> 1440px/16 */
 }
 
-/* хедер */
+/* перенести в хедер.цсс */
 .main_header {
     background: #FFFFFF;
     padding: 1.5rem 5rem;       /* 1.5rem -> 24px/16 | 5rem -> 80px/16 */
     border-bottom: 1px solid #E5E5E5;
     z-index: 100;
+    
+    /* --- ДОДАНО ДЛЯ ФІКСАЦІЇ ХЕДЕРА --- */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+
+
+    
 }
 
 .header_main_div {
@@ -143,8 +152,10 @@ body {
     height: auto;
     display: block;
 }
+/* перенести в хедер.цсс */
 
 .main_content {
+    
     display: flex;
     flex: 1;
     max-width: 90rem;           /* 90rem -> 1440px/16 */
@@ -152,7 +163,9 @@ body {
     width: 100%;
     padding: 2rem 5rem;        /* 2rem -> 32px/16 | 5rem -> 80px/16 */
     box-sizing: border-box;
-    gap: 1.5rem;                /* 1.5rem -> 24px/16 */
+    gap: 1.5rem; 
+    
+    margin-top: 6rem;/* 1.5rem -> 24px/16 */
 }
 
 .main_sidebar {
@@ -163,6 +176,11 @@ body {
     flex-direction: column;
     
     gap: 0.5rem; 
+
+    /* --- ДОДАНО ДЛЯ ФІКСАЦІЇ САЙДБАРА --- */
+    position: sticky;
+    top: 7rem; /* Відступ від верху екрана (щоб не ховався під зафіксованим хедером) */
+    
 }
 
 
@@ -257,4 +275,88 @@ body {
     color: #81818D;
     margin-top: 0.25rem;       /* 0.25rem -> 4px/16 */
     font-family: 'GT Walsheim Pro';
+}
+
+
+
+
+
+
+/*post_content_block */
+
+
+.content_block {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+
+
+
+.create-post-container {
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 57.6875rem;   /* Точно 923px / 16 */
+    height: 7.5rem;          /* Точно 120px / 16 */
+    border: 1px solid #CDCED2; 
+    border-radius: 0.625rem; /* 10px / 16 */
+    padding: 1rem;           /* 16px / 16 */
+    box-sizing: border-box;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    font-family: 'GT Walsheim Pro', sans-serif;
+}
+
+/* Поле для вводу тексту */
+.post-input-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;              
+    
+    font-family: 'GT Walsheim Pro', sans-serif;
+    font-size: 1rem;           /* 16px / 16 */
+    font-weight: 400;
+    line-height: 1.375rem;     /* 22px / 16 */
+    letter-spacing: -0.007em;  
+    color: #070A1C;            
+    
+    flex-grow: 1;              
+}
+
+/* Підказка (placeholder) */
+.post-input-field::placeholder {
+    color: #81818D;            
+}
+
+/* Рядок з кнопкою */
+.post-actions-row {
+    display: flex;
+    justify-content: flex-end; 
+    width: 100%;
+}
+
+/* Кнопка "Перейти до оформлення" */
+.post-submit-btn {
+    height: 2.5rem;            /* 40px / 16 */
+    padding: 0 1.5rem;         /* Відступи всередині кнопки */
+    background-color: #453052; 
+    color: #FFFFFF;
+    font-size: 0.875rem;       /* 14px / 16 */
+    font-weight: 500;
+    border: none;
+    border-radius: 100rem;     
+    cursor: pointer;
+    font-family: 'GT Walsheim Pro', sans-serif;
+    white-space: nowrap;       /* ЗАБОРОНЯЄ тексту падати на 2 рядки */
+    transition: background-color 0.2s ease;
+}
+
+.post-submit-btn:hover {
+    background-color: #3b2946; 
 }

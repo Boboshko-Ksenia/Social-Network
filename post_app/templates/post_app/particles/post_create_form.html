@@ -1,0 +1,107 @@
+{% load static %} 
+
+<div class="modal-overlay" id="modal-overlay"></div>
+
+
+
+
+
+<div class="modal-container_tag1 " id="modal-container_tag">
+  <!-- Кнопка закриття (хрестик) -->
+  <button class="close-btn" aria-label="Закрити">&times;</button>
+  
+  <!-- Заголовок -->
+  <h2 class="modal-title">Додати хештег</h2>
+  
+  <!-- Поле вводу -->
+   <label for="hashtag">Назва</label>
+  <div class="input-group_tag">
+    
+    <input type="text" id="new-tag-input" class="tag-input-full" placeholder="Новий тег..." >
+  </div>
+  
+  <!-- Кнопки дій -->
+  <div class="modal-actions">
+    
+    <button type="button" id="add-tag-btn" class="btn btn-save">Додати</button>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="modal create-post-modal" id="post-modal">
+    
+    <div class="modal-header">
+        <h2 class="modal-title">Створення публікації</h2>
+        <button type="button" class="close-modal-btn" id="close-modal-btn">&times;</button>
+    </div>
+
+    <div id="post-errors"></div>
+
+    <form id="post-create-form" method="post" action="{% url 'post_create' %}" enctype="multipart/form-data" class="post-form-body">
+        {% csrf_token %}
+        
+        <div class="input-group">
+            <label class="input-label">Назва публікації</label>
+            {{ form_create_post.title }}
+        </div>
+        
+        <div class="input-group">
+            <label class="input-label">Тема публікації</label>
+            {{ form_create_post.topic }}
+        </div>
+        
+        <div class="tags-wrapper">
+            <div class="tags-list" id="tags-list">
+                {{ form_create_post.tags }}
+            </div>
+            <div class="tag-add-row">
+                
+                <button type="button" id="add-tag-btn_modal" class="add-link-btn">
+
+                    <img src="{% static 'post_app/img/icons/plus.png' %}" alt="Додати тег" width="auto" height="auto">
+                </button>
+            </div>
+        </div>
+        
+        <div class="input-group">
+            {{ form_create_post.content }}
+        </div>
+        
+        <div class="input-group">
+            <label class="input-label">Посилання</label>
+            <div id="links-list" class="links-list">
+                {{ form_create_post.links }}
+                <div class="link-input-row">
+                    <input type="url" name="links" placeholder="https://www.instagram.com/world.it...." class="link-input">
+                    <button type="button" class="add-link-btn" id="add-link">
+
+                        <img src="{% static 'post_app/img/icons/plus.png' %}" alt="Додати посилання" width="auto" height="auto">
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="modal-footer">
+            
+            <label class="image-upload-wrapper">
+
+                <img src="{% static 'post_app/img/icons/3.png' %}" alt="Завантажити зображення" width="auto" height="auto">
+                {{ form_create_post.images }}
+            </label>
+
+            <div class="images-preview" id="images-preview"></div>
+
+            <button type="submit" class="submit-post-btn">
+                Публікація
+
+                <img src="{% static 'post_app/img/icons/Vector.png' %}" alt="Надіслати" width="auto" height="auto">
+            </button>
+        </div>
+    </form>
+</div>

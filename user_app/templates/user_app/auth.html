@@ -1,7 +1,10 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block meta %}{% endblock %}
+{% block meta %}
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    
+{% endblock %}
 
 {% block links %}
     <link rel="stylesheet" href="{% static 'user_app/auth.css' %}">
@@ -11,26 +14,23 @@
 
 {% block content %}
     <div class="auth-main-layout">
+
+        <div class="auth-form-wrapper" id="auth-form-wrapper">
+            
+            
         
-        <div class="auth-form-wrapper">
-            {% if request.session.email_send %}
-                {% if show_confirm or request.session.email_send %}
-                    {% include 'user_app/particles/form_confirm_email.html' %}
-                {% else %}
-                    {% include 'user_app/particles/form_register.html' %}
-                    {% include 'user_app/particles/form_login.html' %}
-                {% endif %}
+            {% include 'user_app/particles/form_login.html' %}
+
+            {% include 'user_app/particles/form_register.html' %}
+            {% include 'user_app/particles/form_confirm_email.html' %}
+
 
             
-            {% else %}
-                
-                {% if show_confirm or request.session.email_send %}
-                    {% include 'user_app/particles/form_confirm_email.html' %}
-                {% else %}
-                    {% include 'user_app/particles/form_register.html' %}
-                    {% include 'user_app/particles/form_login.html' %}
-                {% endif %}
-            {% endif %}
+            
+    
+
+    
+
         </div>
 
         <div class="auth-image-wrapper">
@@ -41,5 +41,8 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'user_app/js/auth.js' %}"></script>
+    <script type="module" src="{% static 'user_app/js/auth.js' %}"></script>
+    <script type="module" src="{% static 'user_app/js/register.js' %}"></script>
+    <script type="module" src="{% static 'user_app/js/login.js' %}"></script>
+    <script type="module" src="{% static 'user_app/js/confirm.js' %}"></script>
 {% endblock %}
