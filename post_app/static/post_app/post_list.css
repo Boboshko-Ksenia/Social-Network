@@ -24,11 +24,12 @@
 /* Карточка публікації */
 .post-card {
     background-color: #ffffff;
-    border: 1px solid #eaeaea;
+    border: 1px solid #dad8d8;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 24px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    
 }
 
 /* Шапка публікації (Аватар + Ім'я) */

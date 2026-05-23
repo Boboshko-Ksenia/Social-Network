@@ -2,11 +2,19 @@
 {% load static %}
 
 {% block links %}
+    <link rel="stylesheet" href="{% static 'post_app/post.css' %}">
+    <link rel="stylesheet" href="{% static 'post_app/post_list.css' %}">
     <link rel="stylesheet" href="{% static 'home_app/home.css' %}">
+    
 {% endblock links %}
 
 {% block content %}
-    <div id="first-auth-modal" class="modal-overlay" style="display: none;">
+
+
+
+
+
+    <div id="first-auth-modal" class="modal-overlay1" style="display: none;">
       <div class="modal-content">
         <div class="modal-card">
           <h2 class="modal-title">Додай деталі про себе</h2>
@@ -26,7 +34,20 @@
       </div>
     </div>
 
+    <div class="create-post-container">
+            <textarea class="post-input-field" placeholder="Текст публікації"></textarea>
+            <div class="post-actions-row">
+                <button class="post-submit-btn" id="open-modal-btn">Перейти до оформлення</button>
+            </div>
+    </div>
+
+    {% include 'post_app/particles/post_create_form.html' %}
+    <p style="margin-left: 20px;"></p>
     
+    <div class="post-list">
+        {% include 'post_app/particles/show_post.html' %}
+        <div id="postLoaderLine" style="width: 100%; height: 1px;"></div>
+    </div>
     
 {% endblock %}
 {% block sidebar_add %}
@@ -43,7 +64,7 @@
         <div class="profile_card_list">
             <div class="user-item">
                 <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
-                <div class="user-info">
+                <div class="user-info1">
                     <p class="user-name">Yehor Aung</p>
                     <p class="user-status">4.3к підписників</p>
                 </div>
@@ -51,7 +72,7 @@
 
             <div class="user-item">
                 <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
-                <div class="user-info">
+                <div class="user-info1">
                     <p class="user-name">Ann Ann</p>
                     <p class="user-status">1.6к підписників</p>
                 </div>
@@ -59,7 +80,7 @@
 
             <div class="user-item">
                 <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
-                <div class="user-info">
+                <div class="user-info1">
                     <p class="user-name">Yeugen Jenua</p>
                     <p class="user-status">10.3к підписників</p>
                 </div>
@@ -79,7 +100,7 @@
         <div class="profile_card_list">
             <div class="user-item">
                 <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
-                <div class="user-info">
+                <div class="user-info1">
                     <p class="user-name">Mona Lisa</p>
                     <p class="user-text">Привіт! Як справи?</p>
                 </div>
@@ -88,7 +109,7 @@
 
             <div class="user-item">
                 <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
-                <div class="user-info">
+                <div class="user-info1">
                     <p class="user-name">Ann Ti</p>
                     <p class="user-text">Привіт!</p>
                 </div>
@@ -97,7 +118,7 @@
             
             <div class="user-item">
                 <img src="{% static 'home_app/icon/placeholder.jpg' %}" class="avatar" alt="User">
-                <div class="user-info">
+                <div class="user-info1">
                     <p class="user-name">Ness Ty</p>
                     <p class="user-text">Привіт!</p>
                 </div>
@@ -106,8 +127,15 @@
         </div>
     </div>
 {% endblock sidebar_add %}
-    
+
+
 {% block scripts %}
     <script src="{% static 'home_app/js/home.js' %}"></script>
+    
+    
+    
+    <script type="module" src="{% static 'post_app/js/post.js' %}"></script>
+
+    
    
 {% endblock %}

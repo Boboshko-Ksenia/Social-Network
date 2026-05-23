@@ -20,7 +20,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('friends/', include('friends_app.urls')),
+  
     path('', include('home_app.urls')),
     path('post/', include('post_app.urls')),
     

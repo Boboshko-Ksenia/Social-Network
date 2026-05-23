@@ -38,8 +38,8 @@
                             <span style="font-family: GT Walsheim Pro;">Мої публікації</span>
                         </a>
 
-                        {% url 'friends' as url_friends %}
-                        <a href="{{ url_friends }}" class="header_links_item {% if request.path == url_friends %}active{% endif %}">
+                        {% url 'friends' as url_user %}
+                        <a href="{{ url_user }}" class="header_links_item {% if request.path == url_user %}active{% endif %}">
                             <img src="{% static 'icon/people.png' %}" class="header_links_img" >
                             <span style="font-family: GT Walsheim Pro;">Друзі</span> 
                         </a>
@@ -116,12 +116,7 @@
             </aside>
                 {% if request.path == '/' or request.path == '/post/' %}
                     <section class="content_block">
-                    <div class="create-post-container">
-                            <textarea class="post-input-field" placeholder="Текст публікації"></textarea>
-                            <div class="post-actions-row">
-                                <button class="post-submit-btn" id="open-modal-btn">Перейти до оформлення</button>
-                            </div>
-                    </div>
+                    
                 {% endif %}
                 {% block content %}
                    
@@ -135,12 +130,6 @@
         
         {% block scripts %}{% endblock scripts %}
 
-        {% if request.path == '/' or request.path == '/post/' %}
-            <link rel="stylesheet" href="{% static 'post_app/post.css' %}">
-            {% include 'post_app/particles/post_create_form.html' %}
-            {% include 'post_app/particles/show_post.html' %}
-            <script type="module" src="{% static 'post_app/js/post.js' %}"></script>
-
-        {% endif %}
+       
     </body>
 </html>

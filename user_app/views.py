@@ -13,6 +13,12 @@ from django.contrib.auth import get_user_model
 User = get_user_model()
 from django.http import HttpResponse
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.template.loader import render_to_string
+from .utils.friend_queries import get_user_by_section
+from .models import Friendship, HiddenRecommendation
+from django.core.paginator import Paginator
+from django.views.decorators.http import require_http_methods
+from django.utils.decorators import method_decorator
 # Create your views here.
 
 class AuthTemplateView(TemplateView ):
@@ -158,3 +164,147 @@ class FriendsView(TemplateView, LoginRequiredMixin):
             'friends': {'title': 'Всі друзі', 'users': get_user_by_section(self.request.user, 'friends')[:6]}
         }
         return context
+class FriendsSectionView(FriendsView):
+    template_name = 'user_app/friends.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        return context
+
+
+# API ендпоїнты для дей з друзями через AJAX
+
+class FriendsActionView(LoginRequiredMixin, View):
+    """Базовий view для всіх дей з друзями"""
+    
+    def get_user_or_404(self, user_id):
+        try:
+            return User.objects.get(id=user_id)
+        except User.DoesNotExist:
+            return None
+    
+    def post(self, request, *args, **kwargs):
+        action = kwargs.get('action')
+        user_id = request.POST.get('user_id')
+        
+        if not user_id:
+            return JsonResponse({'success': False, 'message': 'user_id не задан'}, status=400)
+        
+        target_user = self.get_user_or_404(user_id)
+        if not target_user:
+            return JsonResponse({'success': False, 'message': 'Користувач не знайден'}, status=404)
+        
+        if target_user.id == request.user.id:
+            return JsonResponse({'success': False, 'message': 'Не можете виконувати дію над собою'}, status=400)
+        
+        if action == 'send':
+            return self.send_request(request.user, target_user)
+        elif action == 'accept':
+            return self.accept_request(request.user, target_user)
+        elif action == 'decline':
+            return self.decline_request(request.user, target_user)
+        elif action == 'remove':
+            return self.remove_friend(request.user, target_user)
+        elif action == 'hide':
+            return self.hide_recommendation(request.user, target_user)
+        else:
+            return JsonResponse({'success': False, 'message': 'Невідома дія'}, status=400)
+    
+    def send_request(self, from_user, to_user):
+        """Надіслати запит дружби"""
+        try:
+            # Перевіряємо, чи вже існує запит
+            existing = Friendship.objects.filter(from_user=from_user, to_user=to_user).first()
+            if existing:
+                return JsonResponse({'success': False, 'message': 'Запит уже надіслан'}, status=400)
+            
+            Friendship.objects.create(from_user=from_user, to_user=to_user, status='pending')
+            return JsonResponse({'success': True, 'message': 'Запит надіслан'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+    
+    def accept_request(self, from_user, to_user):
+        """Прийняти запит дружби"""
+        try:
+            # Пошук запиту від to_user до from_user
+            friendship = Friendship.objects.filter(from_user=to_user, to_user=from_user, status='pending').first()
+            if not friendship:
+                return JsonResponse({'success': False, 'message': 'Запит не знайден'}, status=404)
+            
+            friendship.status = 'accepted'
+            friendship.save()
+            return JsonResponse({'success': True, 'message': 'Запит прийнятий'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+    
+    def decline_request(self, from_user, to_user):
+        """Відхилити запит дружби"""
+        try:
+            friendship = Friendship.objects.filter(from_user=to_user, to_user=from_user, status='pending').first()
+            if not friendship:
+                return JsonResponse({'success': False, 'message': 'Запит не знайден'}, status=404)
+            
+            friendship.delete()
+            return JsonResponse({'success': True, 'message': 'Запит відхилений'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+    
+    def remove_friend(self, from_user, to_user):
+        """Видалити друга"""
+        try:
+            # Видаляємо обидва варіанти дружби
+            Friendship.objects.filter(from_user=from_user, to_user=to_user, status='accepted').delete()
+            Friendship.objects.filter(from_user=to_user, to_user=from_user, status='accepted').delete()
+            return JsonResponse({'success': True, 'message': 'Друг видален'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+    
+    def hide_recommendation(self, from_user, to_user):
+        """Сховати користувача з рекомендацій"""
+        try:
+            HiddenRecommendation.objects.get_or_create(user=from_user, hidden_user=to_user)
+            return JsonResponse({'success': True, 'message': 'Користувач схований'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+
+
+class FriendsSectionPaginationView(LoginRequiredMixin, View):
+    
+    
+    def get(self, request, *args, **kwargs):
+        section = kwargs.get('section')
+        page = request.GET.get('page', 1)
+        per_page = request.GET.get('per_page', 6)
+        
+        if section not in ['requests', 'recommendations', 'friends']:
+            return JsonResponse({'success': False, 'message': 'Невідома секція'}, status=400)
+        
+        try:
+            per_page = int(per_page)
+        except ValueError:
+            per_page = 6
+        
+        # Отримуємо користувачів за секцією
+        users = get_user_by_section(request.user, section)
+        
+        # Пагінація
+        paginator = Paginator(users, per_page)
+        try:
+            page_obj = paginator.page(page)
+        except Exception:
+            return JsonResponse({'success': False, 'message': 'Сторінка не знайдена'}, status=404)
+        
+        # Рендеримо частину з користувачами
+        users_html = render_to_string('user_app/partials/friends_cards.html', {
+            'users': page_obj.object_list,
+            'section': section
+        })
+        
+        return JsonResponse({
+            'success': True,
+            'html': users_html,
+            'has_next': page_obj.has_next(),
+            'has_prev': page_obj.has_previous(),
+            'current_page': page_obj.number,
+            'total_pages': paginator.num_pages
+        })

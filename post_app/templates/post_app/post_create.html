@@ -14,6 +14,14 @@
 {% block title %}Створення публікації{% endblock %}
 
 {% block content %}
+    <section class="content_block"></section>
+        <div class="create-post-container">
+                <textarea class="post-input-field" placeholder="Текст публікації"></textarea>
+                <div class="post-actions-row">
+                    <button class="post-submit-btn" id="open-modal-btn">Перейти до оформлення</button>
+                </div>
+        </div>
+    <section>
     {% include 'post_app/particles/post_create_form.html' %}
     <p style="margin-left: 20px;"></p>
     

@@ -22,3 +22,12 @@ class Friendship(models.Model):
     
     class Meta:
         unique_together = ('from_user', 'to_user')
+
+
+class HiddenRecommendation(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='hidden_recommendations')
+    hidden_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='hidden_by_users')
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        unique_together = ('user', 'hidden_user')

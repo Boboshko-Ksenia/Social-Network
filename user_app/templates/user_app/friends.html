@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'user_app/friends.css' %}">
+{% endblock links %}
+
+{% block sidebar %}
+    <div class="friends-sidebar-nav">
+        <button class="friends-nav-btn active" data-section="home">Головна</button>
+        <button class="friends-nav-btn" data-section="requests">Запити</button>
+        <button class="friends-nav-btn" data-section="recommendations">Рекомендації</button>
+        <button class="friends-nav-btn" data-section="friends">Всі друзі</button>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="friends-container">
+        <div class="friends-content" id="friends-content">
+            
+            <div class="friends-section active" id="section-home">
+                
+                <div class="friends-card-container">
+                    <div class="friends-card-header">
+                        <h3 class="friends-card-title">Запити</h3>
+                        <a href="#" class="friends-card-link" data-view="requests">Дивитись всі</a>
+                    </div>
+                    <div class="friends-card-list">
+                        {% for user in sections.requests.users %}
+                            <div class="friend-card" data-user-id="{{ user.id }}">
+                                <div class="friend-avatar">
+                                    <div class="avatar-placeholder">{{ user.username|make_list|first|upper }}</div>
+                                    <div class="online_indicator_card"></div>
+                                </div>
+                                <div class="friend-info">
+                                    <p class="friend-name">{{ user.username }}</p>
+                                    <p class="friend-handle">@{{ user.email }}</p>
+                                </div>
+                                <div class="friend-actions">
+                                    <button class="btn-small btn-primary" data-action="accept" data-user-id="{{ user.id }}">Підтвердити</button>
+                                    <button class="btn-small btn-secondary" data-action="decline" data-user-id="{{ user.id }}">Видалити</button>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="empty-message">Немає запитів</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="friends-card-container">
+                    <div class="friends-card-header">
+                        <h3 class="friends-card-title">Рекомендації</h3>
+                        <a href="#" class="friends-card-link" data-view="recommendations">Дивитись всі</a>
+                    </div>
+                    <div class="friends-card-list">
+                        {% for user in sections.recommendations.users %}
+                            <div class="friend-card" data-user-id="{{ user.id }}">
+                                <div class="friend-avatar">
+                                    <div class="avatar-placeholder">{{ user.username|make_list|first|upper }}</div>
+                                    <div class="online_indicator_card"></div>
+                                </div>
+                                <div class="friend-info">
+                                    <p class="friend-name">{{ user.username }}</p>
+                                    <p class="friend-handle">@{{ user.email }}</p>
+                                </div>
+                                <div class="friend-actions">
+                                    <button class="btn-small btn-primary" data-action="send" data-user-id="{{ user.id }}">Додати</button>
+                                    <button class="btn-small btn-secondary" data-action="hide" data-user-id="{{ user.id }}">Видалити</button>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="empty-message">Немає рекомендацій</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="friends-card-container">
+                    <div class="friends-card-header">
+                        <h3 class="friends-card-title">Всі друзі</h3>
+                        <a href="#" class="friends-card-link" data-view="friends">Дивитись всі</a>
+                    </div>
+                    <div class="friends-card-list">
+                        {% for user in sections.friends.users %}
+                            <div class="friend-card" data-user-id="{{ user.id }}">
+                                <div class="friend-avatar">
+                                    <div class="avatar-placeholder">{{ user.username|make_list|first|upper }}</div>
+                                    <div class="online_indicator_card"></div>
+                                </div>
+                                <div class="friend-info">
+                                    <p class="friend-name">{{ user.username }}</p>
+                                    <p class="friend-handle">@{{ user.email }}</p>
+                                </div>
+                                <div class="friend-actions">
+                                    <button class="btn-small btn-primary" data-action="message" data-user-id="{{ user.id }}">Повідомлення</button>
+                                    <button class="btn-small btn-secondary" data-action="remove" data-user-id="{{ user.id }}">Видалити</button>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="empty-message">Немає друзів</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="friends-section" id="section-requests">
+                <div class="friends-card-container full-width">
+                    <div class="friends-card-header">
+                        <h3 class="friends-card-title">Запити</h3>
+                    </div>
+                    <div class="friends-card-list" id="requests-list"></div>
+                </div>
+            </div>
+
+            <div class="friends-section" id="section-recommendations">
+                <div class="friends-card-container full-width">
+                    <div class="friends-card-header">
+                        <h3 class="friends-card-title">Рекомендації</h3>
+                    </div>
+                    <div class="friends-card-list" id="recommendations-list"></div>
+                </div>
+            </div>
+
+            <div class="friends-section" id="section-friends">
+                <div class="friends-card-container full-width">
+                    <div class="friends-card-header">
+                        <h3 class="friends-card-title">Всі друзі</h3>
+                    </div>
+                    <div class="friends-card-list" id="friends-list"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'user_app/friends.js' %}"></script>
+{% endblock %}

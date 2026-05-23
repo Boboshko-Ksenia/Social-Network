@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'home_app',
     'post_app',
-    'friends_app',
+    
     'user_app'
 ]
 
@@ -66,7 +66,7 @@ TEMPLATES = [
             BASE_DIR / 'templates',
             BASE_DIR / 'post_app' / 'templates',
             BASE_DIR / 'home_app' / 'templates',
-            BASE_DIR / 'friends_app' / 'templates',
+            
 
         ],
         'APP_DIRS': True,
