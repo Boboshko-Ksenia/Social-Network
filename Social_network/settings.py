@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'home_app',
     'post_app',
-    
+    'chat_app',
     'user_app'
 ]
 

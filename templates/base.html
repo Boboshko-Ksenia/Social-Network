@@ -43,8 +43,8 @@
                             <img src="{% static 'icon/people.png' %}" class="header_links_img" >
                             <span style="font-family: GT Walsheim Pro;">Друзі</span> 
                         </a>
-
-                        <a href="#" class="header_links_item">
+                        {% url 'chat' as url_chat %}
+                        <a href="{{ url_chat }}" class="header_links_item {% if request.path == url_chat %}active{% endif %}">
                             <img src="{% static 'icon/chat.png' %}" class="header_links_img" >
                             <span style="font-family: GT Walsheim Pro;">Чати</span> 
                         </a>

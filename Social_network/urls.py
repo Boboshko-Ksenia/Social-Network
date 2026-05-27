@@ -25,4 +25,6 @@ urlpatterns = [
     path('post/', include('post_app.urls')),
     
     path(route= 'user/', view= include('user_app.urls')),
+    path(route= 'chat/', view= include('chat_app.urls')),
+
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
