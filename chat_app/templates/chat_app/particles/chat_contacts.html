@@ -1,0 +1,44 @@
+<div>
+    <button class="btn-create-chat" id="openCreateGroupModal">
+        <span class="plus-icon">+</span> Створити груповий чат
+    </button>
+
+    <div class="chat-sidebar-card">
+        <div class="chat-sidebar-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#81818D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Контакти</span>
+        </div>
+
+        <div class="chat-search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#81818D" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" placeholder="Пошук">
+        </div>
+
+        <div class="chat-contacts-list">
+            {% for friend in friends %}
+            <button class="chat-contact-item btn-open_chat"
+                    data-chat-user="{{ friend.id }}"
+                    data-chat-username="{{ friend.email }}">
+                <div class="chat-avatar">
+                    {% if friend.avatar %}
+                        <img src="{{ friend.avatar.url }}" alt="{{ friend.username }}">
+                    {% else %}
+                        <div class="avatar-placeholder-text">{{ friend.username|first|upper }}</div>
+                    {% endif %}
+                </div>
+                <span class="chat-contact-name">{{ friend.email }}</span>
+            </button>
+            {% empty %}
+            <p style="color:#81818D; font-size:0.875rem; text-align:center; margin-top:1rem;">Немає друзів</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block sidebar %}
+                            
+            
+<div class="main_profile_card">
+    <div class="main_profile_header">
+        <div class="main_profile_avatar">
+            <img src="{% static 'img/img.png' %}"  class="avatar_img">
+            <span class="online_indicator"></span>
+        </div>
+        <h2 class="main_profile_name">{{ profile_user.email }}</h2>
+        <p class="main_profile_username">{{ profile_user.email }}</p>
+    </div>
+
+    <div class="main_profile_stats">
+        <div class="main_profile_stat_item">
+            <span class="main_profile_stat_value">{{ profile_user.posts.count }}</span>
+            <span class="main_profile_stat_label">Дописи</span>
+        </div>
+        <div class="main_profile_stat_item">
+            <span class="main_profile_stat_value">{{ profile_user.followers.count|default:0 }}</span>
+            <span class="main_profile_stat_label">Читачі</span>
+        </div>
+        <div class="main_profile_stat_item">
+            <span class="main_profile_stat_value">{{ friends_count }}</span>
+            <span class="main_profile_stat_label">Друзі</span>
+        </div>
+    </div>
+    {% if has_request %}
+    <form method="post">
+        {% csrf_token %}
+        
+        
+        <button type="submit" class="btn btn-success">Підтвердити</button>
+        
+        {% url 'friends' as url_chat %}
+        <a href="{{ url_chat }}" class="btn btn-success  {% if request.path == url_chat %}active{% endif %}">
+            
+            <span style="font-family: GT Walsheim Pro;">Відхилити</span> 
+        </a>
+    </form>
+    {% else %}
+        <span class="already-friend">Вже у друзях або запит не знайдено</span>
+    {% endif %}
+</div>
+                            
+                            
+                        
+                        
+{% endblock sidebar %}
+{% block content %}
+
+<div class="profile-confirm-container">
+    
+        
+    <div class="profile-posts">
+        {% include 'user_app/post_friend/particles/show_post.html' with posts=posts liked_ids=None %}
+    </div>
+</div>
+{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'user_app/friends.css' %}">
+     <link rel="stylesheet" href="{% static 'user_app/css/post_friends.css' %}">
+{% endblock %}

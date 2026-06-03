@@ -20,7 +20,8 @@ from django.core.paginator import Paginator
 from django.views.decorators.http import require_http_methods
 from django.utils.decorators import method_decorator
 # Create your views here.
-
+from django.views.generic import TemplateView
+from post_app.models import Post
 class AuthTemplateView(TemplateView ):
     template_name = 'user_app/auth.html'
     
@@ -172,7 +173,7 @@ class FriendsSectionView(FriendsView):
         return context
 
 
-# API ендпоїнты для дей з друзями через AJAX
+# API ендпоїнти для дей з друзями через AJAX
 
 class FriendsActionView(LoginRequiredMixin, View):
     """Базовий view для всіх дей з друзями"""
@@ -308,3 +309,32 @@ class FriendsSectionPaginationView(LoginRequiredMixin, View):
             'current_page': page_obj.number,
             'total_pages': paginator.num_pages
         })
+        
+
+
+class ProfileConfirmView(LoginRequiredMixin, TemplateView):
+    template_name = 'user_app/profile_confirm.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user_id = self.kwargs['user_id']
+        profile_user = User.objects.get(id=user_id)
+        context['profile_user'] = profile_user
+        context['posts'] = Post.objects.filter(author_id=user_id).order_by('-created_at')
+        # Проверяем, есть ли входящий запрос
+        context['has_request'] = Friendship.objects.filter(from_user=profile_user, to_user=self.request.user, status='pending').exists()
+        # Количество друзей
+        friends_count = Friendship.objects.filter(from_user=profile_user, status='accepted').count() + Friendship.objects.filter(to_user=profile_user, status='accepted').count()
+        context['friends_count'] = friends_count
+        return context
+
+    def post(self, request, *args, **kwargs):
+        user_id = self.kwargs['user_id']
+        profile_user = User.objects.get(id=user_id)
+        # Подтверждение дружбы
+        friendship = Friendship.objects.filter(from_user=profile_user, to_user=request.user, status='pending').first()
+        if friendship:
+            friendship.status = 'accepted'
+            friendship.save()
+            return redirect('friends')
+        return redirect('friends')

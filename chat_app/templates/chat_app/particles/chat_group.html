@@ -1,0 +1,57 @@
+<div class="group-modal">
+    <button class="close-modal-btn" id="closeGroupModal">&times;</button>
+    <h2 class="modal-main-title" id="modalTitle">Нова група</h2>
+
+    <div id="groupStep1">
+        <div class="chat-search-box modal-search">
+            <input type="text" placeholder="Пошук">
+        </div>
+        <p class="selected-count">Вибрано: <span id="selectedCount">0</span></p>
+
+        <div class="modal-users-list">
+            <div class="letter-group">А</div>
+            <label class="modal-user-row">
+                <div class="chat-avatar group-avatar">AA</div>
+                <span class="chat-contact-name">Aeslie Alexander</span>
+                <input type="checkbox" class="user-checkbox">
+                <span class="custom-checkbox"></span>
+            </label>
+        </div>
+
+        <div class="modal-actions-row">
+            <button class="btn-modal-cancel" id="cancelStep1">Скасувати</button>
+            <button class="btn-modal-next" id="goToStep2">Далі</button>
+        </div>
+    </div>
+
+    <div id="groupStep2" style="display: none;">
+        <div class="modal-input-group">
+            <label>Назва</label>
+            <input type="text" id="groupNameInput" placeholder="Введіть назву">
+        </div>
+
+        <div class="modal-photo-actions">
+            <div class="chat-avatar group-avatar large">NG</div>
+            <button class="btn-photo-action">+ Додайте фото</button>
+            <button class="btn-photo-action">Оберіть фото</button>
+        </div>
+
+        <div class="participants-header">
+            <h3 class="participants-title">Учасники</h3>
+            <button id="btnAddParticipant" class="btn-add-participant" style="display: none;">+ Додайте учасника</button>
+        </div>
+        
+        <div class="modal-participants-list">
+            <div class="participant-row">
+                <div class="chat-avatar group-avatar">AA</div>
+                <span class="chat-contact-name">Aeslie Alexander</span>
+                <button class="btn-remove-user">🗑</button>
+            </div>
+        </div>
+
+        <div class="modal-actions-row">
+            <button class="btn-modal-cancel" id="goBackToStep1">Назад</button>
+            <button class="btn-modal-next" id="createGroupBtn">Створити групу</button>
+        </div>
+    </div>
+</div>

@@ -3,235 +3,46 @@
 
 {% block links %}
     <link rel="stylesheet" href="{% static 'chat_app/css/chat.css' %}">
+    <link rel="stylesheet" href="{% static 'chat_app/css/chat_group.css' %}">
+
     <style>
         body { overflow: hidden; }
     </style>
 {% endblock links %}
 
 {% block sidebar %}
-    <div class="chat-sidebar-card">
-        <button class="btn-create-chat" id="openCreateGroupModal">
-            <span class="plus-icon">+</span> Створити груповий чат
-        </button>
 
-        <div class="chat-sidebar-header">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#81818D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span>Контакти</span>
-        </div>
-
-        <div class="chat-search-box">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#81818D" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" placeholder="Пошук">
-        </div>
-
-        <div class="chat-contacts-list">
-            <div class="chat-contact-item active">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">J</div><div class="online-dot"></div></div>
-                <span class="chat-contact-name">Jane Cooper</span>
-            </div>
-            <div class="chat-contact-item">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">C</div></div>
-                <span class="chat-contact-name">Cameron Williamson</span>
-            </div>
-            <div class="chat-contact-item">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">L</div></div>
-                <span class="chat-contact-name">Leslie Alexander</span>
-            </div>
-            <div class="chat-contact-item">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">R</div><div class="online-dot"></div></div>
-                <span class="chat-contact-name">Robert Fox</span>
-            </div>
-            <div class="chat-contact-item">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">J</div></div>
-                <span class="chat-contact-name">Jacob Jones</span>
-            </div>
-            <div class="chat-contact-item">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">B</div></div>
-                <span class="chat-contact-name">Brooklyn Simmons</span>
-            </div>
-            <div class="chat-contact-item">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">E</div><div class="online-dot"></div></div>
-                <span class="chat-contact-name">Esther Howard</span>
-            </div>
-            <div class="chat-contact-item">
-                <div class="chat-avatar"><div class="avatar-placeholder-text">D</div></div>
-                <span class="chat-contact-name">Darrell Steward</span>
-            </div>
-        </div>
-    </div>
+    <div class="chat-page">
+        {% include "chat_app/particles/chat_contacts.html" %}
+       
+    </div> 
 {% endblock %}
 
 {% block content %}
     <div class="chat-content-layout">
-        <div class="chat-center-area">
-            <div class="chat-placeholder">
-                <h2>Почніть нове спілкування</h2>
-                <p>Оберіть контакт зі списку ліворуч<br>або створіть групу, щоб почати спілкування</p>
-            </div>
-        </div>
-
+        {% include "chat_app/particles/chat_layout.html" %}
         <div class="chat-right-sidebar">
-            <div class="chat-widget">
-                <div class="chat-widget-header">
-                    <div class="widget-title"><span class="badge">2</span> Повідомлення</div>
-                    <a href="#" class="widget-link">Дивитись всі</a>
-                </div>
-                <div class="chat-widget-list">
-                    <div class="widget-item">
-                        <div class="chat-avatar"><div class="avatar-placeholder-text">M</div><div class="online-dot"></div></div>
-                        <div class="widget-info">
-                            <span class="widget-name">Mona Lisa</span>
-                            <span class="widget-text">Привіт! Як справи ?</span>
-                        </div>
-                        <span class="widget-time">09:41</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="chat-widget">
-                <div class="chat-widget-header">
-                    <div class="widget-title"><span class="badge">1</span> Групові чати</div>
-                    <a href="#" class="widget-link">Дивитись всі</a>
-                </div>
-                <div class="chat-widget-list">
-                    <div class="widget-item">
-                        <div class="chat-avatar group-avatar">NP</div>
-                        <div class="widget-info">
-                            <span class="widget-name">New group</span>
-                            <span class="widget-text">Чудово!</span>
-                        </div>
-                        <span class="widget-time">09:41</span>
-                    </div>
-                </div>
-            </div>
+            {% include "chat_app/particles/chat_sidebar.html" %}
+            {% include "chat_app/particles/chat_widget.html" %}
         </div>
+
+        
     </div>
 
     <div class="group-modal-overlay" id="groupModalOverlay">
-        <div class="group-modal">
-            <button class="close-modal-btn" id="closeGroupModal">&times;</button>
-            <h2 class="modal-main-title">Нова група</h2>
-
-            <div id="groupStep1">
-                <div class="chat-search-box modal-search">
-                    <input type="text" placeholder="Пошук">
-                </div>
-                <p class="selected-count">Вибрано: <span id="selectedCount">0</span></p>
-
-                <div class="modal-users-list">
-                    <div class="letter-group">А</div>
-                    <label class="modal-user-row">
-                        <div class="chat-avatar group-avatar">AA</div>
-                        <span class="chat-contact-name">Aeslie Alexander</span>
-                        <input type="checkbox" class="user-checkbox">
-                        <span class="custom-checkbox"></span>
-                    </label>
-                    <label class="modal-user-row">
-                        <div class="chat-avatar"><div class="avatar-placeholder-text">A</div></div>
-                        <span class="chat-contact-name">Auy Hawkins</span>
-                        <input type="checkbox" class="user-checkbox">
-                        <span class="custom-checkbox"></span>
-                    </label>
-                    
-                    <div class="letter-group">Б</div>
-                    <label class="modal-user-row">
-                        <div class="chat-avatar"><div class="avatar-placeholder-text">B</div></div>
-                        <span class="chat-contact-name">Bonald Richards</span>
-                        <input type="checkbox" class="user-checkbox">
-                        <span class="custom-checkbox"></span>
-                    </label>
-                </div>
-
-                <div class="modal-actions-row">
-                    <button class="btn-modal-cancel" id="cancelStep1">Скасувати</button>
-                    <button class="btn-modal-next" id="goToStep2">Далі</button>
-                </div>
-            </div>
-
-            <div id="groupStep2" style="display: none;">
-                <div class="modal-input-group">
-                    <label>Назва</label>
-                    <input type="text" placeholder="Введіть назву">
-                </div>
-
-                <div class="modal-photo-actions">
-                    <div class="chat-avatar group-avatar large">NG</div>
-                    <button class="btn-photo-action">+ Додайте фото</button>
-                    <button class="btn-photo-action">Оберіть фото</button>
-                </div>
-
-                <h3 class="participants-title">Учасники</h3>
-                <div class="modal-participants-list">
-                    <div class="participant-row">
-                        <div class="chat-avatar group-avatar">AA</div>
-                        <span class="chat-contact-name">Aeslie Alexander</span>
-                        <button class="btn-remove-user">🗑</button>
-                    </div>
-                </div>
-
-                <div class="modal-actions-row">
-                    <button class="btn-modal-cancel" id="goBackToStep1">Назад</button>
-                    <button class="btn-modal-next" id="createGroupBtn">Створити групу</button>
-                </div>
-            </div>
+        
+        
+        <div class="group-modal"> 
+        
+            {% include "chat_app/particles/chat_group.html" %}
+            {% include "chat_app/particles/chat_group2.html" %}
+        
         </div>
+        
+        
+        
     </div>
 {% endblock %}
-
 {% block scripts %}
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const overlay = document.getElementById('groupModalOverlay');
-        const openBtn = document.getElementById('openCreateGroupModal');
-        const closeBtn = document.getElementById('closeGroupModal');
-        const cancelStep1 = document.getElementById('cancelStep1');
-        
-        const step1 = document.getElementById('groupStep1');
-        const step2 = document.getElementById('groupStep2');
-        const btnNext = document.getElementById('goToStep2');
-        const btnBack = document.getElementById('goBackToStep1');
-        const btnCreate = document.getElementById('createGroupBtn');
-
-        const checkboxes = document.querySelectorAll('.user-checkbox');
-        const selectedCount = document.getElementById('selectedCount');
-
-        // Відкрити / закрити модалку
-        const closeModal = () => { overlay.style.display = 'none'; step1.style.display = 'block'; step2.style.display = 'none'; };
-        openBtn.addEventListener('click', () => overlay.style.display = 'flex');
-        closeBtn.addEventListener('click', closeModal);
-        cancelStep1.addEventListener('click', closeModal);
-
-        // Навігація між кроками
-        btnNext.addEventListener('click', () => {
-            step1.style.display = 'none';
-            step2.style.display = 'block';
-        });
-        btnBack.addEventListener('click', () => {
-            step2.style.display = 'none';
-            step1.style.display = 'block';
-        });
-
-        // Імітація створення
-        btnCreate.addEventListener('click', () => {
-            alert('Група успішно створена!');
-            closeModal();
-        });
-
-        // Підрахунок чекбоксів
-        checkboxes.forEach(cb => {
-            cb.addEventListener('change', () => {
-                const checked = document.querySelectorAll('.user-checkbox:checked').length;
-                selectedCount.textContent = checked;
-            });
-        });
-    });
-</script>
+    <script src="{% static 'chat_app/js/chat.js' %}"></script>
 {% endblock %}

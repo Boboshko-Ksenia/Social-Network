@@ -112,6 +112,9 @@
                         
                             
                         {% endblock sidebar %}
+                        {% block sidebar_add1 %}
+                        {% endblock sidebar_add1 %}
+
                     {% endif %}
             </aside>
                 {% if request.path == '/' or request.path == '/post/' %}

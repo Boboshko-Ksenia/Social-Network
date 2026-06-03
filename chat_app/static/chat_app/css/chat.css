@@ -1,8 +1,4 @@
-/* =========================================
-   Chat Page Styles (WORLD IT THEME)
-   ========================================= */
 
-/* --- ЛІВИЙ САЙДБАР (Профіль / Контакти) --- */
 .chat-sidebar-card {
     background: #FFFFFF;
     border: 1px solid #CDCED2;
@@ -15,6 +11,7 @@
     height: calc(100vh - 8rem); /* Щоб блок не вилазив за екран і міг скролитись */
     position: sticky;
     top: 7rem;
+    max-height: 52rem;
 }
 
 .btn-create-chat {
@@ -190,6 +187,7 @@
     height: calc(100vh - 8rem);
     position: sticky;
     top: 7rem;
+    max-height: 52rem;
 }
 
 .chat-placeholder h2 {
@@ -492,3 +490,38 @@
     color: #FFFFFF;
 }
 .btn-modal-next:hover { background: #3b2946; }
+
+
+
+.btn-open_chat {
+  background: none;       /* Убирает фоновый цвет */
+  border: none;           /* Убирает рамку вокруг кнопки */
+  padding: 0;             /* Убирает внутренние отступы */
+  font: inherit;          /* Наследует шрифт, размер и цвет окружающего текста */
+  cursor: pointer;        /* Сохраняет палец при наведении (опционально) */
+  outline: inherit;   
+  text-align: left;     /* Убирает обводку при клике */
+}
+
+
+
+
+.participants-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.btn-add-participant {
+    background: transparent;
+    border: none;
+    color: #4B3E65; /* Ваш фіолетовий колір з макета */
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-add-participant:hover {
+    text-decoration: underline;
+}

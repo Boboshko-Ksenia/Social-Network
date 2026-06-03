@@ -7,10 +7,12 @@
 
 {% block sidebar %}
     <div class="friends-sidebar-nav">
+        
         <button class="friends-nav-btn active" data-section="home">Головна</button>
         <button class="friends-nav-btn" data-section="requests">Запити</button>
+        
         <button class="friends-nav-btn" data-section="recommendations">Рекомендації</button>
-        <button class="friends-nav-btn" data-section="friends">Всі друзі</button>
+        <button class="friends-nav-btn"  data-section="friends">Всі друзі</button>
     </div>
 {% endblock %}
 
@@ -30,14 +32,13 @@
                             <div class="friend-card" data-user-id="{{ user.id }}">
                                 <div class="friend-avatar">
                                     <div class="avatar-placeholder">{{ user.username|make_list|first|upper }}</div>
-                                    <div class="online_indicator_card"></div>
                                 </div>
                                 <div class="friend-info">
                                     <p class="friend-name">{{ user.username }}</p>
-                                    <p class="friend-handle">@{{ user.email }}</p>
+                                    <p class="friend-email">{{ user.email }}</p>
                                 </div>
                                 <div class="friend-actions">
-                                    <button class="btn-small btn-primary" data-action="accept" data-user-id="{{ user.id }}">Підтвердити</button>
+                                    <a href="{% url 'profile_confirm' user.id %}" class="btn-small btn-primary">Підтвердити</a>
                                     <button class="btn-small btn-secondary" data-action="decline" data-user-id="{{ user.id }}">Видалити</button>
                                 </div>
                             </div>
@@ -57,11 +58,10 @@
                             <div class="friend-card" data-user-id="{{ user.id }}">
                                 <div class="friend-avatar">
                                     <div class="avatar-placeholder">{{ user.username|make_list|first|upper }}</div>
-                                    <div class="online_indicator_card"></div>
                                 </div>
                                 <div class="friend-info">
                                     <p class="friend-name">{{ user.username }}</p>
-                                    <p class="friend-handle">@{{ user.email }}</p>
+                                    <p class="friend-email">{{ user.email }}</p>
                                 </div>
                                 <div class="friend-actions">
                                     <button class="btn-small btn-primary" data-action="send" data-user-id="{{ user.id }}">Додати</button>
@@ -84,11 +84,10 @@
                             <div class="friend-card" data-user-id="{{ user.id }}">
                                 <div class="friend-avatar">
                                     <div class="avatar-placeholder">{{ user.username|make_list|first|upper }}</div>
-                                    <div class="online_indicator_card"></div>
                                 </div>
                                 <div class="friend-info">
                                     <p class="friend-name">{{ user.username }}</p>
-                                    <p class="friend-handle">@{{ user.email }}</p>
+                                    <p class="friend-email">{{ user.email }}</p>
                                 </div>
                                 <div class="friend-actions">
                                     <button class="btn-small btn-primary" data-action="message" data-user-id="{{ user.id }}">Повідомлення</button>
@@ -107,7 +106,8 @@
                     <div class="friends-card-header">
                         <h3 class="friends-card-title">Запити</h3>
                     </div>
-                    <div class="friends-card-list" id="requests-list"></div>
+                    <div class="friends-card-list" id="requests-list">
+                        </div>
                 </div>
             </div>
 
@@ -116,7 +116,8 @@
                     <div class="friends-card-header">
                         <h3 class="friends-card-title">Рекомендації</h3>
                     </div>
-                    <div class="friends-card-list" id="recommendations-list"></div>
+                    <div class="friends-card-list" id="recommendations-list">
+                        </div>
                 </div>
             </div>
 
@@ -125,10 +126,10 @@
                     <div class="friends-card-header">
                         <h3 class="friends-card-title">Всі друзі</h3>
                     </div>
-                    <div class="friends-card-list" id="friends-list"></div>
+                    <div class="friends-card-list" id="friends-list">
+                        </div>
                 </div>
             </div>
-
         </div>
     </div>
 {% endblock %}

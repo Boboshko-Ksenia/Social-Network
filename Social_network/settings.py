@@ -31,12 +31,14 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'channels',
     'home_app',
     'post_app',
     'chat_app',
@@ -82,7 +84,18 @@ TEMPLATES = [
     },
 ]
 
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 WSGI_APPLICATION = 'Social_network.wsgi.application'
+ASGI_APPLICATION = 'Social_network.asgi.application'
+# константа, що відповідає за те як django channels відповідають за обробку асинхронних повідомлень 
+CHANNEL_LAYERS = {
+    # основний канал, що використовується за замовчуванням
+    'default': {
+        # вказує, що канал працює в пам'яті, зберігається в оперативній пам'яті пк
+        'BACKEND': 'channels.layers.InMemoryChannelLayer'
+    }
+}
 
 
 #EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
